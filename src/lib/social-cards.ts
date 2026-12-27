@@ -106,6 +106,8 @@ function layout(card: SocialCard, hasImage: boolean, avatarSrc: string): Node {
       display: 'flex',
       flexDirection: 'column',
       padding: PADDING,
+      // Satori's default is content-box, which would push the bottom row off the card.
+      boxSizing: 'border-box',
       color: INK,
       fontFamily: 'Familjen Grotesk',
     },
