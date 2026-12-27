@@ -19,6 +19,7 @@ const { words } = Astro.props
 
 <style>
   .listen-pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -32,6 +33,13 @@ const { words } = Astro.props
     line-height: 1.4;
     cursor: pointer;
     transition: background 0.2s;
+  }
+
+  /* 44px tall to the touch, while staying as quiet as the date beside it (ROADMAP D20). */
+  .listen-pill::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
   }
 
   .listen-pill[hidden] {

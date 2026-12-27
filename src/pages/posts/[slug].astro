@@ -232,6 +232,20 @@ const jsonLd = generateBlogPostingSchema({
     margin-top: 1.25rem;
   }
 
+  /* Drawn at their size, but 44px tall to the touch without pushing the article down.
+     ::before, because ::after is the external-link icon. */
+  .post-video-links a,
+  .tag {
+    position: relative;
+  }
+
+  .post-video-links a::before,
+  .tag::before {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+
   .post-video-links a {
     padding: 0.4rem 0.9rem;
     border: 1px solid currentColor;

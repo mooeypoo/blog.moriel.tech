@@ -115,8 +115,10 @@ const isExternal = (href: string) => new URL(href).hostname !== new URL(SITE_URL
   }
 
   .section-links a {
-    display: inline-block;
-    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
     border: 1px solid var(--primary);
     border-radius: 999px;
     color: var(--primary);
