@@ -31,6 +31,8 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, over the page's hero image when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
 | D20 | Listen is secondary to the text: a small pill beside the date and reading time starts it, and the full controls appear only while listening, in a bar at the bottom of the screen. | The dedicated player between the header and the article read as if audio were the main way to take in the post. Readers know this pattern from news sites and Medium, and the article starts right after the header. |
 | D21 | The home page shows every section as a card, including sections without posts ("Coming soon", with their RSS feed); the nav still hides those (D9). The latest post is featured automatically, with no `featured` field until one is needed. | Sections are the blog's most distinctive content, and a coming-soon card lets the book build an audience before its first chapter. Featuring the latest post needs no upkeep. |
+| D22 | Article text is 1.175rem (1.1rem on phones) in a column of about 65 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
+| D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
 
 ## Open questions
 
@@ -240,6 +242,28 @@ Generated at build time (Satori renders the layout, `sharp` rasterizes), 1200×6
 - [x] Tested in headless Chrome with the production build: light and dark at desktop and phone widths, a section with and without a hero image, no console or CSP errors.
 - [ ] Moriel: review the intro text (drafted by Claude).
 - [ ] Preview: the home page on a phone and on desktop, in both themes.
+
+### PR 20: Easier reading
+
+The first step of the redesign (D23), in the current colors and fonts.
+
+- [x] Article text is larger and its lines shorter (D22): about 65 characters a line on desktop instead of about 105.
+- [x] Lists start 24px in instead of 72px, a fifth of a phone's text column.
+- [x] Clearer heading levels, with more space above a heading than below it; an h4 no longer looks like bold text.
+- [x] Real italics (Roboto) instead of slanted upright letters.
+- [x] Slimmer frames around post images, so they stay large in the narrower column; `sizes` matches the new column.
+- [x] Buttons, chips, and menu and footer links are at least 44px tall to the touch. In the post header only the touch area grows, so the article starts where it did.
+- [x] The light theme's link blue is deeper (4.4:1 → 5.5:1), and labels that faded below 4.5:1 are readable.
+- [x] Tested in headless Chrome with the production build: every page type in light and dark at 1440px and 390px, and in dark at 320px; axe finds no WCAG AA problems, no sideways scroll, no console or CSP errors, and every post's spoken text still matches its published audio.
+- [ ] Preview: read a post on a phone and on desktop, in both themes; start Listen.
+
+### Redesign, next PRs (D23)
+
+- [ ] PR 21: new type and colors, in both themes.
+- [ ] PR 22: covers for posts and sections, with a color per section and lilac as the default.
+- [ ] PR 23: list of headings beside the article, or behind a button on small screens. Keep it outside `.post-content`, so Listen doesn't read it.
+- [ ] PR 24: home, posts, and tag pages.
+- [ ] PR 25: social cards.
 
 ### Later (not yet split into PRs)
 
