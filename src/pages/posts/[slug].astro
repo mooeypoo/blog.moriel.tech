@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Comments from '../../components/Comments.vue'
 import Cover from '../../components/Cover.astro'
+import PostHeadings from '../../components/PostHeadings.astro'
 import ListenButton from '../../components/ListenButton.astro'
 import ListenPlayer from '../../components/ListenPlayer.astro'
 import SectionLabel from '../../components/SectionLabel.astro'
@@ -39,7 +40,9 @@ if (!post) {
   throw new Error(`Could not find post entry for id: ${id}`)
 }
 
-const { Content } = await render(post)
+const { Content, headings } = await render(post)
+const mainHeadings = headings.filter(({ depth }) => depth === 2)
+const showHeadings = mainHeadings.length > 1
 
 const canonical = `${SITE_URL}/posts/${getPostSlug(post)}`
 const title = post.data.title
@@ -103,6 +106,7 @@ const jsonLd = generateBlogPostingSchema({
       <div class="post-meta">
         <p class="post-date">{formatPostDate(post.data.date)} · {getReadingMinutes(post)} min read</p>
         {post.data.listen && <ListenButton words={getWordCount(post)} />}
+        {showHeadings && <PostHeadings headings={mainHeadings} variant="button" />}
         {video && (
           <>
             <a href={getVideoWatchUrl(video)} target="_blank" rel="noopener noreferrer" class="post-video-link external-link">
@@ -118,45 +122,50 @@ const jsonLd = generateBlogPostingSchema({
 
     {post.data.listen && <ListenPlayer slug={getPostSlug(post)} words={getWordCount(post)} />}
 
-    <div class="post-content blog-prose">
-      {showTopVideo && <Fragment set:html={renderVideoEmbed(video!, { title: videoTitle })} />}
-      <Content />
-    </div>
-
-    <div class="post-after">
-      {post.data.tags.length > 0 && (
-        <div class="post-tags">
-          {post.data.tags.map((tag: string) => (
-            <a href={`/tags/${encodeURIComponent(tag)}`} class="tag">#{tag}</a>
-          ))}
+    <div class="post-layout">
+      {showHeadings && <PostHeadings headings={mainHeadings} variant="side" />}
+      <div class="post-main">
+        <div class="post-content blog-prose">
+          {showTopVideo && <Fragment set:html={renderVideoEmbed(video!, { title: videoTitle })} />}
+          <Content />
         </div>
-      )}
 
-      {sectionNav && (
-        <nav class="section-nav" aria-label={`More from ${sectionNav.sectionTitle}`}>
-          {sectionNav.previous && (
-            <a class="section-nav-link" href={getPostPath(sectionNav.previous.post)}>
-              <span class="section-nav-direction">← {sectionNav.previous.label}</span>
-              <span class="section-nav-title">{sectionNav.previous.post.data.title}</span>
-            </a>
+        <div class="post-after">
+          {post.data.tags.length > 0 && (
+            <div class="post-tags">
+              {post.data.tags.map((tag: string) => (
+                <a href={`/tags/${encodeURIComponent(tag)}`} class="tag">#{tag}</a>
+              ))}
+            </div>
           )}
-          {sectionNav.next && (
-            <a class="section-nav-link section-nav-next" href={getPostPath(sectionNav.next.post)}>
-              <span class="section-nav-direction">{sectionNav.next.label} →</span>
-              <span class="section-nav-title">{sectionNav.next.post.data.title}</span>
-            </a>
+
+          {sectionNav && (
+            <nav class="section-nav" aria-label={`More from ${sectionNav.sectionTitle}`}>
+              {sectionNav.previous && (
+                <a class="section-nav-link" href={getPostPath(sectionNav.previous.post)}>
+                  <span class="section-nav-direction">← {sectionNav.previous.label}</span>
+                  <span class="section-nav-title">{sectionNav.previous.post.data.title}</span>
+                </a>
+              )}
+              {sectionNav.next && (
+                <a class="section-nav-link section-nav-next" href={getPostPath(sectionNav.next.post)}>
+                  <span class="section-nav-direction">{sectionNav.next.label} →</span>
+                  <span class="section-nav-title">{sectionNav.next.post.data.title}</span>
+                </a>
+              )}
+            </nav>
           )}
-        </nav>
-      )}
 
-      <footer class="post-footer">
-        <a href="/posts">← Back to all posts</a>
-        {sectionContext && (
-          <a href={getSectionPath(sectionContext.section)}>All of {sectionContext.section.data.title} →</a>
-        )}
-      </footer>
+          <footer class="post-footer">
+            <a href="/posts">← Back to all posts</a>
+            {sectionContext && (
+              <a href={getSectionPath(sectionContext.section)}>All of {sectionContext.section.data.title} →</a>
+            )}
+          </footer>
 
-      <Comments client:load term={post.data.commentsId ?? getPostSlug(post)} />
+          <Comments client:load term={post.data.commentsId ?? getPostSlug(post)} />
+        </div>
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -182,6 +191,7 @@ const jsonLd = generateBlogPostingSchema({
 
 <style>
   .post-meta {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -311,6 +321,25 @@ const jsonLd = generateBlogPostingSchema({
 
   .post-footer a:hover {
     text-decoration: underline;
+  }
+
+  /* The article stays centered, with the headings in the right margin (PostHeadings.astro). */
+  @media (min-width: 1180px) {
+    .post-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 590px) minmax(0, 1fr);
+      gap: 0 44px;
+      margin-top: 2.75rem;
+    }
+
+    .post-main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .post-content {
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 640px) {
