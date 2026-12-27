@@ -27,7 +27,7 @@ const Heading = `h${headingLevel}` as const
   )}
   <PostPreviewImage href={href} image={image} sizes="(max-width: 600px) 88px, 160px" />
   <div class="post-row-body">
-    {section && !inSection && <SectionLabel section={section} label={itemLabel} />}
+    {section && !inSection && <SectionLabel section={section} label={itemLabel} dot />}
     <Heading class="post-row-title">
       <a href={href}>{post.data.title}</a>
     </Heading>
@@ -156,6 +156,7 @@ const Heading = `h${headingLevel}` as const
   }
 
   .post-row-desc {
+    max-width: 38em;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;

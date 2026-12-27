@@ -2,9 +2,11 @@
 import { Picture } from 'astro:assets'
 import { getEntry } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import Cover from '../components/Cover.astro'
 import PostList from '../components/PostList.astro'
 import PostPreviewImage from '../components/PostPreviewImage.astro'
 import SectionLabel from '../components/SectionLabel.astro'
+import TagList from '../components/TagList.astro'
 import { formatPostDate, getPostDisplayImage, getPostPath, getPublishedPosts, getReadingMinutes } from '../lib/content'
 import { getItemLabel, getSectionPath, getSectionSequence, getSections } from '../lib/sections'
 import { SITE_URL } from '../lib/seo'
@@ -32,12 +34,6 @@ const series = (
   )
 ).sort((a, b) => Number(b.count > 0) - Number(a.count > 0))
 
-const tagCounts = new Map<string, number>()
-for (const post of posts) {
-  for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1)
-}
-const tags = [...tagCounts].sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
-
 const isExternal = (href: string) => new URL(href).hostname !== new URL(SITE_URL).hostname
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
 ---
@@ -46,9 +42,10 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
   title="Moriel Writes Tech"
   description="A blog about human-centered software development, experiences, thoughts, and learnings."
   canonical={SITE_URL}
+  cover="lilac"
 >
   <div class="home">
-    <header class="intro">
+    <Cover class="intro">
       <h1>Hi, I'm Moriel.</h1>
       <p class="intro-text">
         I write about human-centered software development: how teams really build and ship software, and the
@@ -63,20 +60,20 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
           <a href="https://moriel.tech" target="_blank" rel="noopener noreferrer" class="external-link">About me<span class="sr-only"> (opens in a new tab)</span></a>
         </li>
       </ul>
-    </header>
+    </Cover>
 
     {featured && (
       <section class="featured" aria-labelledby="featured-heading">
-        <h2 id="featured-heading" class="eyebrow">Latest</h2>
+        <h2 id="featured-heading">Latest</h2>
         <article class="featured-post">
           <PostPreviewImage
             href={getPostPath(featured)}
             image={getPostDisplayImage(featured)}
-            sizes="(max-width: 720px) calc(100vw - 2rem), 500px"
+            sizes="(max-width: 720px) calc(100vw - 2rem), 560px"
             eager
           />
           <div class="featured-body">
-            {featuredSection && <SectionLabel section={featuredSection} label={getItemLabel(featuredSection, featured)} />}
+            {featuredSection && <SectionLabel section={featuredSection} label={getItemLabel(featuredSection, featured)} dot />}
             <h3 class="featured-title"><a href={getPostPath(featured)}>{featured.data.title}</a></h3>
             <p class="featured-meta">
               {formatPostDate(featured.data.date)} · {getReadingMinutes(featured)} min read{featured.data.video && ' · with video'}
@@ -92,7 +89,7 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
         <h2 id="series-heading">Series</h2>
         <ul class="series-grid">
           {series.map(({ section, count, first, firstLabel }) => (
-            <li class="series-card">
+            <li class="series-card" data-cover={section.data.color}>
               {section.data.hero && (
                 <Picture
                   class="series-image"
@@ -102,7 +99,7 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
                   formats={['avif']}
                   fallbackFormat="webp"
                   widths={[480, 960].filter((width) => width <= section.data.hero!.width)}
-                  sizes="(max-width: 720px) calc(100vw - 2rem), 470px"
+                  sizes="(max-width: 720px) calc(100vw - 2rem), 530px"
                 />
               )}
               <div class="series-body">
@@ -144,52 +141,39 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
       </section>
     )}
 
-    {tags.length > 0 && (
+    {posts.some((post) => post.data.tags.length > 0) && (
       <section class="topics" aria-labelledby="topics-heading">
         <h2 id="topics-heading">Topics</h2>
-        <ul class="topic-list">
-          {tags.map(([tag, count]) => (
-            <li>
-              <a href={`/tags/${encodeURIComponent(tag)}`}>
-                #{tag} <span class="topic-count">{count}<span class="sr-only"> {count === 1 ? 'post' : 'posts'}</span></span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <TagList posts={posts} />
       </section>
     )}
   </div>
 </BaseLayout>
 
 <style>
-  .home {
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
   .home > section {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
   }
 
   .home h2 {
-    margin: 0 0 1rem 0;
+    margin: 0 0 1.4rem;
+    font-size: 2.4rem;
   }
 
-  .intro h1 {
-    font-size: 3.25rem;
-    margin-bottom: 0.75rem;
+  .home :global(.intro h1) {
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    line-height: 0.92;
   }
 
   .intro-text {
-    max-width: 640px;
+    max-width: 34em;
+    margin: 0 0 0.9rem;
     font-size: 1.25rem;
     line-height: 1.5;
-    color: var(--text-soft);
   }
 
   .intro-links,
   .series-actions,
-  .topic-list,
   .series-grid {
     list-style: none;
     padding: 0;
@@ -199,42 +183,39 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
   .intro-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: 0 1.5rem;
   }
 
-  .eyebrow {
-    font-family: var(--font-text);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--text-muted);
-  }
-
-  .home .featured {
-    margin-top: 2.5rem;
+  .intro-links a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: inherit;
   }
 
   .featured-post {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3rem;
     align-items: center;
-    padding: 1.25rem;
-    border: 1px solid var(--outline);
-    border-radius: 12px;
-    background: var(--tint);
+  }
+
+  .featured-post :global(.post-image-link) {
+    order: 1;
   }
 
   .featured-post :global(.post-image) {
     aspect-ratio: 16 / 9;
+    border-radius: 22px;
   }
 
   .featured-title {
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 0.9rem;
     font-family: var(--font-display);
-    font-size: 1.9rem;
+    font-size: clamp(1.9rem, 3.7vw, 3.3rem);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   .featured-title a {
@@ -244,39 +225,54 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 
   .featured-title a:hover {
     text-decoration: underline;
+    text-decoration-thickness: 3px;
+    opacity: 1;
   }
 
   .featured-meta {
-    margin: 0 0 0.75rem 0;
-    font-size: 1rem;
+    margin: 0 0 0.6rem;
     color: var(--text-muted);
   }
 
   .featured-desc {
-    color: var(--text-soft);
+    max-width: 38em;
     margin: 0;
-    line-height: 1.6;
+    color: var(--text-soft);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
+  /* Two blocks of color that run to the edges of the window. Painted by border-image, which
+     doesn't make the page scroll sideways. */
   .series-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: 1fr 1fr;
   }
 
   .series-card {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--outline);
-    border-radius: 12px;
-    background: var(--tint);
+    padding: 2.75rem 0 3rem 3rem;
+    border-image: linear-gradient(var(--cover) 0 0) fill 0 / 0 / 0 100vw 0 0;
+  }
+
+  .series-card:nth-child(odd) {
+    padding: 2.75rem 3rem 3rem 0;
+    border-image-outset: 0 0 0 100vw;
+  }
+
+  .series-card:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+    border-image-outset: 0 100vw;
   }
 
   .series-card :global(.series-image) {
     display: block;
     width: 100%;
     height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 18px;
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
@@ -285,15 +281,16 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 1.25rem;
   }
 
   .series-title {
-    margin: 0 0 0.4rem 0;
+    margin: 0 0 0.9rem;
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   .series-title a {
@@ -303,75 +300,69 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 
   .series-title a:hover {
     text-decoration: underline;
+    text-decoration-thickness: 3px;
+    opacity: 1;
   }
 
   .series-desc {
-    color: var(--text-soft);
-    margin: 0 0 0.5rem 0;
-    line-height: 1.5;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
   }
 
   .series-meta {
-    margin: 0 0 1rem 0;
-    font-size: 1rem;
-    color: var(--text-muted);
+    margin: 0 0 1.1rem;
   }
 
   /* Pinned to the bottom so the actions line up across cards with descriptions of different lengths. */
   .series-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
     margin-top: auto;
-    font-size: 1.05rem;
   }
 
-  .series-start {
+  .series-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+  }
+
+  .series-actions .series-start,
+  .all-posts a {
+    padding: 0 1.1rem;
+    border: 2px solid var(--text);
+    border-radius: 999px;
     font-weight: 700;
+    text-decoration: none;
+  }
+
+  .series-actions .series-start {
+    background: var(--text);
+    color: var(--bg);
   }
 
   .all-posts {
     margin: 0;
-    font-weight: 700;
   }
 
   .all-posts a {
-    text-decoration: none;
-  }
-
-  .topic-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .topic-list a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     min-height: 44px;
-    padding: 0 0.9rem;
-    border: 1px solid var(--control);
-    border-radius: 999px;
-    background: var(--tint);
-    color: inherit;
-    font-size: 1rem;
-    text-decoration: none;
-  }
-
-  .topic-list a:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    opacity: 1;
-  }
-
-  .topic-count {
-    color: var(--text-muted);
+    color: var(--text);
   }
 
   @media (max-width: 720px) {
-    .intro h1 {
-      font-size: 2.4rem;
+    .home > section {
+      margin-top: 2.75rem;
+    }
+
+    .home h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
     }
 
     .intro-text {
@@ -379,13 +370,22 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
     }
 
     .featured-post {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: 1rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
     }
 
-    .featured-title {
-      font-size: 1.6rem;
+    .featured-post :global(.post-image-link) {
+      order: 0;
+    }
+
+    .series-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .series-card,
+    .series-card:nth-child(odd) {
+      padding: 2rem 0 2.1rem;
+      border-image-outset: 0 100vw;
     }
   }
 </style>

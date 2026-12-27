@@ -71,7 +71,7 @@ Intro text, in Markdown…
 |---|---|---|
 | `title` | yes | Section name, used in the nav, labels, and feed. |
 | `description` | yes | Shown under the title on the landing page and on the section's card on the home page. |
-| `color` | no (`lilac`) | Cover color for the section's page and its posts: `lilac`, `pink`, or `blue`. Posts without a section are lilac. The colors for each theme are in `src/styles/cover.css`; a new one also needs adding to the schema and to `BaseLayout.astro`. |
+| `color` | no (`lilac`) | Cover color for the section's page and its posts, and its color on the home page and in lists: `lilac`, `pink`, or `blue`. Posts without a section are lilac. The colors for each theme are in `src/styles/cover.css`; a new one also needs adding to the schema and to `BaseLayout.astro`. |
 | `hero` | no | Picture on the landing page's cover, at the top of the section's card on the home page, and behind its social card. Put it in `src/assets` so it's optimized. Without one, the cover is just the title and the card is plain. |
 | `itemLabel` | yes | Word for numbered posts: `Episode`, `Chapter`. |
 | `unordered` | no (`include`) | `exclude` keeps posts without `order` out of the reading sequence; they're listed under **Updates** instead. |

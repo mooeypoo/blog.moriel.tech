@@ -1,15 +1,20 @@
-/* Colors work with --text on top in both themes: at least 10:1, and 4:1 for --cover-edge borders. */
+/* On the body for a page's cover, and on anything else in a section's color. --text works on every
+   --cover in both themes (at least 10:1); --cover-edge is for borders on it (4:1). --cover-dot marks
+   a section in lists, always next to its name. */
 [data-cover='lilac'] {
+  --cover-dot: #a98ad6;
   --cover: #43296b;
   --cover-edge: #a98ad6;
 }
 
 [data-cover='pink'] {
+  --cover-dot: #ff5fa8;
   --cover: #5c1547;
   --cover-edge: #d98bbd;
 }
 
 [data-cover='blue'] {
+  --cover-dot: #38b6ea;
   --cover: #0d4159;
   --cover-edge: #6fb4d3;
 }
@@ -62,6 +67,10 @@ html.light-theme [data-cover='blue'] {
 
 .cover p {
   text-wrap: pretty;
+}
+
+.cover p a {
+  color: inherit;
 }
 
 .cover picture {
