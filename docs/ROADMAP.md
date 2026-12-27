@@ -28,7 +28,7 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D16 | Header nav links open in the same tab, including About and Contact on moriel.tech; the new-tab rule applies to links in content and the footer. | The nav moves between Moriel's own sites; opening a new tab there would feel like leaving rather than navigating. |
 | D17 | Generated audio is deployed by GitHub Actions to this repo's GitHub Pages site (`mooeypoo.github.io/blog.moriel.tech`), never committed to git, and tied to a hash of each post's spoken text; it's regenerated automatically after merge when that text or the voice changes. | No second repo, deploy key, or DNS; no binaries in git history; free; stale audio can never play over an edited post. |
 | D18 | Every post gets audio by default; `listen: false` opts out. | Generation is cheap and automatic, so opting in per post would only be something to forget. |
-| D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, over the page's hero image when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
+| D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, on the page's cover color, beside its picture when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
 | D20 | Listen is secondary to the text: a small pill beside the date and reading time starts it, and the full controls appear only while listening, in a bar at the bottom of the screen. | The dedicated player between the header and the article read as if audio were the main way to take in the post. Readers know this pattern from news sites and Medium, and the article starts right after the header. |
 | D21 | The home page shows every section as a card, including sections without posts ("Coming soon", with their RSS feed); the nav still hides those (D9). The latest post is featured automatically, with no `featured` field until one is needed. | Sections are the blog's most distinctive content, and a coming-soon card lets the book build an audience before its first chapter. Featuring the latest post needs no upkeep. |
 | D22 | Article text is 1.25rem (1.15rem on phones; Familjen Grotesk is drawn small) in a column of 65 to 70 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
@@ -297,9 +297,14 @@ The second step of the redesign (D23). Layouts stay the same until the covers (P
 - [x] Tested in headless Chrome with the production build, the same way as PR 20.
 - [ ] Preview: these pages on a phone and on desktop, in both themes.
 
-### Redesign, next PRs (D23)
+### PR 25: Social cards
 
-- [ ] PR 25: social cards.
+The last step of the redesign (D23).
+
+- [x] Social cards use the cover colors and the new fonts, with the picture beside the title instead of darkened behind it.
+- [x] Anybody is a little wider here than on the site: the card renderer needs a WOFF file, and those come in the normal width only.
+- [x] Cards for every post and each kind of page checked by eye.
+- [ ] After merging, check one post's card in a link preview. Networks keep the old image for a while.
 
 ### Later (not yet split into PRs)
 
