@@ -1,0 +1,179 @@
+---
+// The post's main headings (ROADMAP D23): a list beside the article on wide screens, a button in
+// the cover on smaller ones. CSS shows one of the two. Both stay outside `.post-content`, so
+// Listen doesn't read them.
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  headings: MarkdownHeading[]
+  variant: 'side' | 'button'
+}
+
+const { headings, variant } = Astro.props
+const LABEL = 'In this post'
+---
+
+{variant === 'side' ? (
+  <nav class="headings-side" aria-labelledby="headings-side-label" data-headings-side>
+    <div class="headings-sticky">
+      <p id="headings-side-label" class="headings-label">{LABEL}</p>
+      <ul>
+        {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+) : (
+  <details class="headings-button" data-headings-button>
+    <summary>{LABEL}</summary>
+    <nav aria-label={LABEL}>
+      <ul>
+        {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+      </ul>
+    </nav>
+  </details>
+)}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-headings-side] a')]
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+
+  // A little below where a heading lands after a jump (scroll-padding-top in BaseLayout).
+  const READING_LINE = 140
+
+  function markCurrent() {
+    const current = targets.findLastIndex((target) => target && target.getBoundingClientRect().top < READING_LINE)
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    })
+  }
+
+  if (links.length > 0) {
+    window.addEventListener('scroll', markCurrent, { passive: true })
+    markCurrent()
+  }
+
+  const button = document.querySelector<HTMLDetailsElement>('[data-headings-button]')
+  if (button) {
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element
+      if (!button.contains(target) || target.closest('a')) button.open = false
+    })
+    // Moving on with the keyboard closes it too, so it never covers what has focus.
+    button.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !button.contains(event.relatedTarget as Node)) button.open = false
+    })
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !button.open) return
+      button.open = false
+      button.querySelector('summary')?.focus()
+    })
+  }
+</script>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  .headings-side {
+    display: none;
+  }
+
+  .headings-sticky {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 110px);
+    padding: 4px;
+    overflow-y: auto;
+  }
+
+  .headings-label {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .headings-side a {
+    padding: 0.34rem 0 0.34rem 0.75rem;
+    border-left: 3px solid transparent;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .headings-side a:hover {
+    color: var(--text);
+  }
+
+  .headings-side a[aria-current] {
+    border-color: var(--primary);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .headings-button summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 2px solid var(--cover-edge);
+    border-radius: 999px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .headings-button summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .headings-button summary:hover {
+    background: color-mix(in srgb, var(--cover-edge) 25%, transparent);
+  }
+
+  /* Opens over the page, as wide as the row of buttons (`.post-meta`). */
+  .headings-button nav {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-width: 460px;
+    max-height: 70vh;
+    padding: 0.5rem 1.1rem;
+    overflow-y: auto;
+    border: 2px solid var(--cover-edge);
+    border-radius: 18px;
+    background: var(--cover);
+  }
+
+  .headings-button a {
+    padding: 0.7rem 0;
+    color: inherit;
+  }
+
+  /* Matches the columns in posts/[slug].astro. */
+  @media (min-width: 1180px) {
+    .headings-side {
+      display: block;
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .headings-button {
+      display: none;
+    }
+  }
+</style>

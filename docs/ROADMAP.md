@@ -279,9 +279,17 @@ The second step of the redesign (D23). Layouts stay the same until the covers (P
 - [x] Tested in headless Chrome with the production build, the same way as PR 20.
 - [ ] Preview: a post from each section and one outside, on a phone and on desktop, in both themes; start Listen.
 
+### PR 23: List of headings
+
+- [x] On wide screens (1180px and up), the post's main headings stay beside the article and mark the section being read.
+- [x] Below that, an "In this post" button on the cover opens the same list. It closes on a choice, a click elsewhere, or Escape.
+- [x] Shown on posts with at least two main headings, and kept outside `.post-content`, so Listen doesn't read it and no audio is regenerated.
+- [x] Jumps scroll smoothly only for readers who haven't asked for reduced motion.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20, plus the list itself by mouse and keyboard.
+- [ ] Preview: jump to a heading on a phone and on desktop.
+
 ### Redesign, next PRs (D23)
 
-- [ ] PR 23: list of headings beside the article, or behind a button on small screens. Keep it outside `.post-content`, so Listen doesn't read it.
 - [ ] PR 24: home, posts, and tag pages.
 - [ ] PR 25: social cards.
 

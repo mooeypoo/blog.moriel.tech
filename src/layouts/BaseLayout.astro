@@ -182,7 +182,12 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
 
   html {
     scroll-padding-top: 100px;
-    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   * {
