@@ -56,7 +56,7 @@ html.light-theme [data-cover='blue'] {
   overflow-wrap: break-word;
 }
 
-.cover .section-label {
+.cover .cover-text .section-label {
   margin-bottom: 0.9rem;
 }
 
