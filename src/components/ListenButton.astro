@@ -24,7 +24,7 @@ const { words } = Astro.props
     align-items: center;
     gap: 0.35rem;
     padding: 0.2rem 0.75rem 0.2rem 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    border: 1px solid var(--control);
     border-radius: 999px;
     background: none;
     color: var(--primary);
@@ -51,7 +51,7 @@ const { words } = Astro.props
   }
 
   .listen-pill:focus-visible {
-    outline: 3px solid var(--primary);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -83,9 +83,5 @@ const { words } = Astro.props
 
   :global(.hero) .listen-pill:hover {
     background: rgba(255, 255, 255, 0.15);
-  }
-
-  :global(.hero) .listen-pill:focus-visible {
-    outline-color: #fff;
   }
 </style>

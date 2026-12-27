@@ -23,12 +23,15 @@
   object-fit: cover;
 }
 
-/* A dark panel keeps the text readable over any image. */
+/* A dark panel keeps the text readable over any image, so the light theme needs the dark one's
+   colors here. */
 .hero-content {
+  --text-muted: #ecd9ef;
+  --focus: #ffc83d;
   max-width: 720px;
   padding: clamp(1rem, 3vw, 1.5rem);
   border-radius: 10px;
-  background: rgba(10, 10, 10, 0.68);
+  background: rgba(28, 10, 32, 0.74);
   backdrop-filter: blur(2px);
   color: #fff;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);

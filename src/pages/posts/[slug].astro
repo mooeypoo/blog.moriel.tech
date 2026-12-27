@@ -213,7 +213,7 @@ const jsonLd = generateBlogPostingSchema({
 
   .post-date {
     margin: 0;
-    opacity: 0.7;
+    color: var(--text-muted);
     font-size: 1rem;
   }
 
@@ -275,8 +275,8 @@ const jsonLd = generateBlogPostingSchema({
   .tag {
     display: inline-block;
     padding: 0.35rem 0.75rem;
-    border: 1px solid var(--primary);
-    border-radius: 4px;
+    border: 1px solid var(--control);
+    border-radius: 999px;
     font-size: 1rem;
     text-decoration: none;
     transition: all 0.2s;
@@ -284,7 +284,7 @@ const jsonLd = generateBlogPostingSchema({
 
   .tag:hover {
     background: var(--primary);
-    color: #000;
+    color: var(--bg);
   }
 
   .hero .tag {
@@ -315,7 +315,7 @@ const jsonLd = generateBlogPostingSchema({
     flex-direction: column;
     gap: 0.25rem;
     padding: 1rem 1.25rem;
-    border: 1px solid var(--outline);
+    border: 1px solid var(--control);
     border-radius: 8px;
     text-decoration: none;
   }
@@ -377,6 +377,7 @@ const jsonLd = generateBlogPostingSchema({
   .blog-prose {
     /* About 65 characters a line on desktop (ROADMAP D22). In em, so it follows the text size. */
     max-width: 29.5em;
+    color: var(--text-soft);
     font-size: 1.25rem;
     line-height: 1.6;
     overflow-wrap: break-word;
@@ -388,6 +389,7 @@ const jsonLd = generateBlogPostingSchema({
   .blog-prose h4,
   .blog-prose h5,
   .blog-prose h6 {
+    color: var(--text);
     line-height: 1.25;
     text-wrap: balance;
   }
@@ -414,7 +416,7 @@ const jsonLd = generateBlogPostingSchema({
     margin: 1.7em 0 0.4em;
     font-size: 1.25rem;
     font-weight: 700;
-    color: color-mix(in srgb, var(--text) 72%, var(--bg));
+    color: var(--text-muted);
   }
 
   .blog-prose h2 + h3,
@@ -544,7 +546,7 @@ const jsonLd = generateBlogPostingSchema({
   }
 
   .blog-prose .video-facade:focus-visible {
-    outline: 3px solid var(--primary);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -565,10 +567,11 @@ const jsonLd = generateBlogPostingSchema({
     font-size: 1rem;
     line-height: 1.45;
     font-style: italic;
-    opacity: 0.8;
+    color: var(--text-muted);
   }
 
   .blog-prose strong {
+    color: var(--text);
     font-weight: 700;
   }
 
@@ -580,7 +583,6 @@ const jsonLd = generateBlogPostingSchema({
     margin: 1.5em 0;
     padding-left: 1rem;
     border-left: 3px solid var(--primary);
-    opacity: 0.9;
   }
 
   @media (max-width: 640px) {

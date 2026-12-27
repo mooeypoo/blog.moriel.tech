@@ -116,27 +116,42 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
 
   :root {
     color-scheme: dark;
-    --bg: #121212;
-    --surface: #212121;
-    --text: #ffffff;
-    --primary: #90caf9;
-    --outline: rgba(255, 255, 255, 0.2);
-    --divider: rgba(255, 255, 255, 0.1);
-    /* Translucent fills that lift a card or chip off the background in either theme. */
-    --tint: rgba(255, 255, 255, 0.05);
-    --tint-strong: rgba(255, 255, 255, 0.1);
+    --bg: #1c0a20;
+    --surface: #170818;
+    /* Headings and controls; running text is a step softer, details a step more. */
+    --text: #fbf2fb;
+    --text-soft: #ecd9ef;
+    --text-muted: #cdb1d2;
+    --primary: #ff5fa8;
+    --focus: #ffc83d;
+    /* --control outlines things people can use (3:1 or more); --outline and --divider only decorate. */
+    --control: #9466a0;
+    --outline: #52265c;
+    --divider: #52265c;
+    /* Fills that lift a card or chip off the background. */
+    --tint: #2e1336;
+    --tint-strong: #3d1c47;
   }
 
   html.light-theme {
     color-scheme: light;
-    --bg: #fafafa;
-    --surface: #f5f5f5;
-    --text: #212121;
-    --primary: #1565c0;
-    --outline: rgba(0, 0, 0, 0.2);
-    --divider: rgba(0, 0, 0, 0.1);
-    --tint: rgba(0, 0, 0, 0.03);
-    --tint-strong: rgba(0, 0, 0, 0.06);
+    --bg: #fdf9fd;
+    --surface: #f5eaf6;
+    --text: #1c0a20;
+    --text-soft: #2e1836;
+    --text-muted: #6f5276;
+    --primary: #b0125c;
+    --focus: #1c0a20;
+    --control: #94669f;
+    --outline: #e3cfe6;
+    --divider: #e3cfe6;
+    --tint: #f5eaf6;
+    --tint-strong: #ecdcee;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 
   /* A mask lets the icon follow the link color in both themes. */
