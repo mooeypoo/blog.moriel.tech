@@ -63,7 +63,7 @@ const embedStandaloneVideos = {
   },
 }
 
-// Post images never render wider than the article (`.post-detail` max-width). Without
+// Post images never render wider than the text (`.blog-prose` max-width). Without
 // this, browsers assume full viewport width and download larger files than needed.
 /** @type {import('satteri').HastPluginEntry} */
 const sizePostImagesToColumn = {
@@ -71,7 +71,7 @@ const sizePostImagesToColumn = {
   element: {
     filter: ['img'],
     visit(node, ctx) {
-      ctx.setProperty(node, 'sizes', '(min-width: 800px) 800px, 100vw')
+      ctx.setProperty(node, 'sizes', '(min-width: 600px) 555px, 100vw')
     },
   },
 }
@@ -136,7 +136,8 @@ export default defineConfig({
       name: 'Roboto',
       cssVariable: '--font-roboto',
       weights: [400, 500, 700],
-      styles: ['normal'],
+      // Without real italics, browsers slant the upright letters.
+      styles: ['normal', 'italic'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['sans-serif'],
     },
