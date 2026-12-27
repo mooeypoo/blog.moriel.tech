@@ -23,11 +23,12 @@ export const getStaticPaths = (async () => {
       title: post.data.title,
       eyebrow: section ? [section.data.title, itemLabel].filter(Boolean).join(' · ') : formatPostDate(post.data.date),
       image: getPostDisplayImage(post),
+      color: section?.data.color,
     })
   }
   for (const tag of getUniqueTags(posts)) cards.push({ path: tagCardPath(tag), eyebrow: 'Posts tagged', title: `#${tag}` })
   for (const section of await getSections()) {
-    cards.push({ path: `sections/${section.id}`, title: section.data.title, description: section.data.description, image: section.data.hero })
+    cards.push({ path: `sections/${section.id}`, title: section.data.title, description: section.data.description, image: section.data.hero, color: section.data.color })
   }
 
   return cards.map((card) => ({ params: { card: card.path }, props: { card } }))
