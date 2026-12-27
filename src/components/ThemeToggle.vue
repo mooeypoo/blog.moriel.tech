@@ -192,8 +192,8 @@ function applyTheme() {
 }
 
 .site-title {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
   text-decoration: none;
   color: inherit;
 }
@@ -212,6 +212,7 @@ function applyTheme() {
 }
 
 .header-nav a {
+  font-weight: 500;
   text-decoration: none;
   color: inherit;
   transition: color 0.2s;

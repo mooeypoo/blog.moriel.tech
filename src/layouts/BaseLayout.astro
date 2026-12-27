@@ -62,10 +62,9 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="Moriel Writes Tech RSS" href="https://blog.moriel.tech/rss.xml" />
-    <Font cssVariable="--font-arimo" />
-    <Font cssVariable="--font-roboto" />
-    <Font cssVariable="--font-merriweather" />
-    <Font cssVariable="--font-inconsolata" />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-text" />
+    <Font cssVariable="--font-code" />
 
     <script defer data-domain="blog.moriel.tech" src="https://plausible.io/js/script.outbound-links.js"></script>
 
@@ -84,6 +83,37 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
 </html>
 
 <style is:global>
+  /* Arial, resized to take the same room as the web fonts until they load (astro.config.mjs). */
+  @font-face {
+    font-family: AnybodyFallback;
+    font-weight: 800;
+    src: local('Arial Bold'), local('Liberation Sans Bold');
+    size-adjust: 104.5%;
+    ascent-override: 76.1%;
+    descent-override: 23%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: FamiljenFallback;
+    font-weight: 400;
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 94%;
+    ascent-override: 109%;
+    descent-override: 23.9%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: FamiljenFallback;
+    font-weight: 700;
+    src: local('Arial Bold'), local('Liberation Sans Bold');
+    size-adjust: 92%;
+    ascent-override: 111.4%;
+    descent-override: 24.5%;
+    line-gap-override: 0%;
+  }
+
   :root {
     color-scheme: dark;
     --bg: #121212;
@@ -146,7 +176,8 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     min-height: 100vh;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-arimo);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
     line-height: 1.6;
     transition: background 0.3s, color 0.3s;
   }
@@ -157,23 +188,27 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     padding: 2rem 1.5rem 3rem;
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
   h1 {
-    font-family: var(--font-merriweather);
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.5rem;
     margin: 0 0 1rem 0;
   }
 
   h2 {
-    font-family: var(--font-merriweather);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.75rem;
     margin: 1.5rem 0 0.75rem 0;
   }
 
   h3 {
-    font-family: var(--font-merriweather);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 700;
     margin: 1.25rem 0 0.5rem 0;
   }
@@ -196,7 +231,7 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
   }
 
   code {
-    font-family: var(--font-inconsolata);
+    font-family: var(--font-code);
   }
 
   @media (max-width: 640px) {
@@ -205,11 +240,11 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 2rem;
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
     }
   }
 </style>
