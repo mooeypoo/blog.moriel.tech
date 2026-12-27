@@ -71,7 +71,7 @@ const sizePostImagesToColumn = {
   element: {
     filter: ['img'],
     visit(node, ctx) {
-      ctx.setProperty(node, 'sizes', '(min-width: 600px) 555px, 100vw')
+      ctx.setProperty(node, 'sizes', '(min-width: 640px) 590px, 100vw')
     },
   },
 }
@@ -119,41 +119,39 @@ export default defineConfig({
     // Gives Markdown images a srcset instead of one full-size file.
     layout: 'constrained',
   },
-  // Downloaded at build time and served from this site: no third-party requests, and
-  // generated fallback metrics keep text from shifting while fonts load.
+  // Downloaded at build time and served from this site: no third-party requests, and fallback
+  // metrics keep text from shifting while fonts load. Astro generates them from the first file
+  // of a family, here the one with only accented letters, so its widths are far off (59% instead
+  // of 104% for Anybody). The two proportional families use the ones in BaseLayout.astro.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Arimo',
-      cssVariable: '--font-arimo',
-      weights: [400, 600],
+      name: 'Anybody',
+      cssVariable: '--font-display',
+      weights: [800],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
-      fallbacks: ['sans-serif'],
+      fallbacks: ['AnybodyFallback', 'sans-serif'],
+      optimizedFallbacks: false,
+      // Slightly condensed, as on moriel.tech. One fixed width keeps the file small.
+      options: { experimental: { variableAxis: { wdth: ['88'] } } },
     },
     {
       provider: fontProviders.google(),
-      name: 'Roboto',
-      cssVariable: '--font-roboto',
-      weights: [400, 500, 700],
+      name: 'Familjen Grotesk',
+      cssVariable: '--font-text',
+      // A range loads one variable file for every weight.
+      weights: ['400 700'],
       // Without real italics, browsers slant the upright letters.
       styles: ['normal', 'italic'],
       subsets: ['latin', 'latin-ext'],
-      fallbacks: ['sans-serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Merriweather',
-      cssVariable: '--font-merriweather',
-      weights: [700],
-      styles: ['normal'],
-      subsets: ['latin', 'latin-ext'],
-      fallbacks: ['serif'],
+      fallbacks: ['FamiljenFallback', 'sans-serif'],
+      optimizedFallbacks: false,
     },
     {
       provider: fontProviders.google(),
       name: 'Inconsolata',
-      cssVariable: '--font-inconsolata',
+      cssVariable: '--font-code',
       weights: [400, 600, 700],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],

@@ -83,8 +83,9 @@ const isDark = ref(true)
 const isMobile = ref(false)
 
 onMounted(() => {
+  // Below this the full menu wraps onto more lines. Matches the media query below.
   const updateMobileState = () => {
-    isMobile.value = window.innerWidth < 768
+    isMobile.value = window.innerWidth < 1080
   }
 
   updateMobileState()
@@ -117,7 +118,6 @@ function applyTheme() {
   border-bottom: 1px solid var(--outline);
   background: var(--surface);
   color: var(--text);
-  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -192,8 +192,9 @@ function applyTheme() {
 }
 
 .site-title {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   color: inherit;
 }
@@ -212,6 +213,7 @@ function applyTheme() {
 }
 
 .header-nav a {
+  font-weight: 500;
   text-decoration: none;
   color: inherit;
   transition: color 0.2s;
@@ -294,7 +296,7 @@ html.light-theme .icon-moon {
   color: inherit;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1079px) {
   .nav-toggle {
     display: block;
   }
@@ -305,6 +307,21 @@ html.light-theme .icon-moon {
 
   .mobile-drawer {
     display: block;
+  }
+}
+
+/* Keeps the name on one line on small phones. */
+@media (max-width: 400px) {
+  .header-container {
+    padding-inline: 1rem;
+  }
+
+  .header-left {
+    gap: 0.6rem;
+  }
+
+  .header-right {
+    margin-left: 0;
   }
 }
 </style>
