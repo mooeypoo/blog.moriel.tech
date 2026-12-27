@@ -288,9 +288,17 @@ The second step of the redesign (D23). Layouts stay the same until the covers (P
 - [x] Tested in headless Chrome with the production build, the same way as PR 20, plus the list itself by mouse and keyboard.
 - [ ] Preview: jump to a heading on a phone and on desktop.
 
+### PR 24: Home, posts, and tag pages
+
+- [x] The lilac cover on the home page, `/posts`, `/tags`, and each tag's page. Same sections and addresses as before.
+- [x] Home: each series is a full-width block in its own color.
+- [x] In lists, a small square in the section's color sits beside its name.
+- [x] `/tags` shows tags as buttons with their number of posts, the most used first, as on the home page.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20.
+- [ ] Preview: these pages on a phone and on desktop, in both themes.
+
 ### Redesign, next PRs (D23)
 
-- [ ] PR 24: home, posts, and tag pages.
 - [ ] PR 25: social cards.
 
 ### Later (not yet split into PRs)

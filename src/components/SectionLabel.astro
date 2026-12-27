@@ -6,18 +6,19 @@ interface Props {
   section: CollectionEntry<'sections'>
   /** e.g. "Episode 4" */
   label?: string
+  /** A square in the section's color instead of a pill, for lists. */
+  dot?: boolean
 }
 
-const { section, label } = Astro.props
+const { section, label, dot = false } = Astro.props
 ---
 
-<p class="section-label">
+<p class:list={['section-label', { 'has-dot': dot }]} data-cover={dot ? section.data.color : undefined}>
   <a href={getSectionPath(section)}>{section.data.title}</a>
   {label && <span class="section-label-item">{label}</span>}
 </p>
 
 <style>
-  /* inline-flex so it centers in post headers and left-aligns in cards. */
   .section-label {
     display: inline-flex;
     flex-wrap: wrap;
@@ -35,6 +36,24 @@ const { section, label } = Astro.props
     border-radius: 999px;
     color: inherit;
     text-decoration: none;
+  }
+
+  .has-dot {
+    gap: 0.45rem;
+    color: var(--text-muted);
+  }
+
+  .has-dot::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
+    background: var(--cover-dot);
+  }
+
+  .has-dot a {
+    padding: 0;
+    border: 0;
   }
 
   .section-label a:hover {
