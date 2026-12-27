@@ -19,27 +19,21 @@ const { words } = Astro.props
 
 <style>
   .listen-pill {
-    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.2rem 0.75rem 0.2rem 0.55rem;
-    border: 1px solid var(--control);
+    min-height: 44px;
+    padding: 0 1rem 0 0.8rem;
+    border: 2px solid var(--cover-edge);
     border-radius: 999px;
     background: none;
-    color: var(--primary);
+    color: inherit;
     font: inherit;
     font-size: 1rem;
+    font-weight: 700;
     line-height: 1.4;
     cursor: pointer;
     transition: background 0.2s;
-  }
-
-  /* 44px tall to the touch, while staying as quiet as the date beside it (ROADMAP D20). */
-  .listen-pill::before {
-    content: '';
-    position: absolute;
-    inset: -8px 0;
   }
 
   .listen-pill[hidden] {
@@ -47,7 +41,7 @@ const { words } = Astro.props
   }
 
   .listen-pill:hover {
-    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    background: color-mix(in srgb, var(--cover-edge) 25%, transparent);
   }
 
   .listen-pill:focus-visible {
@@ -62,7 +56,7 @@ const { words } = Astro.props
   }
 
   .listen-pill-duration {
-    opacity: 0.75;
+    font-weight: 400;
   }
 
   .listen-pill .icon-pause,
@@ -73,15 +67,5 @@ const { words } = Astro.props
 
   .listen-pill.is-playing .icon-pause {
     display: block;
-  }
-
-  /* Over a hero the panel is always dark, whatever the theme. */
-  :global(.hero) .listen-pill {
-    border-color: rgba(255, 255, 255, 0.6);
-    color: #fff;
-  }
-
-  :global(.hero) .listen-pill:hover {
-    background: rgba(255, 255, 255, 0.15);
   }
 </style>

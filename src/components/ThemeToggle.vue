@@ -115,8 +115,8 @@ function applyTheme() {
 
 <style scoped>
 .site-header {
-  border-bottom: 1px solid var(--outline);
-  background: var(--surface);
+  border-bottom: 1px solid var(--cover, var(--outline));
+  background: var(--cover, var(--surface));
   color: var(--text);
   position: sticky;
   top: 0;
@@ -216,11 +216,12 @@ function applyTheme() {
   font-weight: 500;
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s;
 }
 
 .header-nav a:hover {
-  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 .header-right {
@@ -257,11 +258,11 @@ function applyTheme() {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s;
+  transition: opacity 0.2s;
 }
 
 .theme-toggle:hover {
-  color: var(--primary);
+  opacity: 0.7;
 }
 
 /* The icon follows the class the head script sets, so it's right before hydration. */
@@ -277,8 +278,8 @@ html.light-theme .icon-moon {
 .mobile-drawer {
   display: none;
   padding: 1rem;
-  border-top: 1px solid var(--outline);
-  background: var(--surface);
+  border-top: 1px solid var(--cover-edge, var(--outline));
+  background: var(--cover, var(--surface));
 }
 
 .mobile-drawer ul {

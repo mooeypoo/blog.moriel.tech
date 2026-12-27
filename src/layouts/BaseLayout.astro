@@ -8,6 +8,8 @@ import { getNavSections, getSectionPath } from '../lib/sections'
 import { themeInitScript } from '../lib/theme-init.mjs'
 
 interface Props {
+  /** Colors the cover and the site header; without it the header keeps the page's own color. */
+  cover?: 'lilac' | 'pink' | 'blue'
   title?: string
   description?: string
   canonical?: string
@@ -17,6 +19,7 @@ interface Props {
 }
 
 const {
+  cover,
   title = 'Moriel Writes Tech',
   description = 'A blog about human-centered software development, experiences, thoughts, and learnings.',
   canonical = 'https://blog.moriel.tech',
@@ -71,7 +74,7 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     <title>{title} - blog.moriel.tech</title>
     <slot name="head" />
   </head>
-  <body>
+  <body data-cover={cover}>
     <ThemeToggle client:load sections={navSections} />
     
     <main class="page-content">

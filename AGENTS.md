@@ -24,7 +24,7 @@ npm run audio -- --plan --from https://mooeypoo.github.io/blog.moriel.tech/
 
 - `src/content/posts/*.md`: posts. `src/content/sections/*.md`: sections (landing page at `/<filename>`).
 - `src/content.config.ts`: the schemas. `src/lib/`: shared logic (content, sections, RSS, SEO, speech, YouTube).
-- `src/pages/posts/[slug].astro`: the post page (hero, video, Listen player, prev/next, comments).
+- `src/pages/posts/[slug].astro`: the post page (cover, video, Listen player, prev/next, comments).
 - `tools/listen-audio/`: the audio generator, a separate package so Netlify builds never install it.
 - `.github/workflows/`: `astro-build.yml` (build check + audio heads-up on PRs), `listen-audio.yml` (generates and publishes audio after merges).
 

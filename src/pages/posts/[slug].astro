@@ -2,8 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Comments from '../../components/Comments.vue'
-import HeroImage from '../../components/HeroImage.astro'
-import '../../styles/hero.css'
+import Cover from '../../components/Cover.astro'
 import ListenButton from '../../components/ListenButton.astro'
 import ListenPlayer from '../../components/ListenPlayer.astro'
 import SectionLabel from '../../components/SectionLabel.astro'
@@ -61,7 +60,6 @@ const sectionNav = sectionContext && (sectionContext.previous || sectionContext.
       }
     })()
   : undefined
-const heroImage = post.data.image
 const video = post.data.video
 const videoTitle = video ? await getVideoTitle(video) : undefined
 // A bare URL for the same video in the body places it there instead (ROADMAP D15).
@@ -90,42 +88,33 @@ const jsonLd = generateBlogPostingSchema({
   canonical={canonical}
   ogImage={getCardUrl(`posts/${getPostSlug(post)}`)}
   ogType="article"
+  cover={sectionContext?.section.data.color ?? 'lilac'}
 >
   <Fragment slot="head">
     <meta property="article:published_time" content={publishedTime} />
     {post.data.tags.map((tag: string) => <meta property="article:tag" content={tag} />)}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
-  <article class="post-detail">
-    <header class:list={['post-header', { hero: Boolean(heroImage) }]}>
-      {heroImage && <HeroImage image={heroImage} />}
-      <div class:list={['post-header-content', { 'hero-content': Boolean(heroImage) }]}>
-        {sectionContext && <SectionLabel section={sectionContext.section} label={sectionContext.label} />}
-        <h1>{title}</h1>
-        <div class="post-meta">
-          <p class="post-date">{formatPostDate(post.data.date)} · {getReadingMinutes(post)} min read</p>
-          {post.data.listen && <ListenButton words={getWordCount(post)} />}
-        </div>
-        {post.data.description && <p class="post-description">{post.data.description}</p>}
-        {post.data.tags && post.data.tags.length > 0 && (
-          <div class="post-tags">
-            {post.data.tags.map((tag: string) => (
-              <a href={`/tags/${encodeURIComponent(tag)}`} class="tag">#{tag}</a>
-            ))}
-          </div>
-        )}
+  <article>
+    <Cover image={post.data.image} class="post-header">
+      {sectionContext && <SectionLabel section={sectionContext.section} label={sectionContext.label} />}
+      <h1>{title}</h1>
+      {post.data.description && <p class="post-description">{post.data.description}</p>}
+      <div class="post-meta">
+        <p class="post-date">{formatPostDate(post.data.date)} · {getReadingMinutes(post)} min read</p>
+        {post.data.listen && <ListenButton words={getWordCount(post)} />}
         {video && (
-          <div class="post-video-links">
-            <a href={getVideoWatchUrl(video)} target="_blank" rel="noopener noreferrer" class="external-link">
+          <>
+            <a href={getVideoWatchUrl(video)} target="_blank" rel="noopener noreferrer" class="post-video-link external-link">
               Watch on YouTube<span class="sr-only"> (opens in a new tab)</span>
             </a>
-            <a href={`${YOUTUBE_CHANNEL_URL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" class="external-link">
+            <a href={`${YOUTUBE_CHANNEL_URL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" class="post-video-link external-link">
               Subscribe<span class="sr-only"> (opens in a new tab)</span>
             </a>
-          </div>
+          </>
         )}
       </div>
-    </header>
+    </Cover>
 
     {post.data.listen && <ListenPlayer slug={getPostSlug(post)} words={getWordCount(post)} />}
 
@@ -134,31 +123,41 @@ const jsonLd = generateBlogPostingSchema({
       <Content />
     </div>
 
-    {sectionNav && (
-      <nav class="section-nav" aria-label={`More from ${sectionNav.sectionTitle}`}>
-        {sectionNav.previous ? (
-          <a class="section-nav-link" href={getPostPath(sectionNav.previous.post)}>
-            <span class="section-nav-direction">← {sectionNav.previous.label}</span>
-            <span class="section-nav-title">{sectionNav.previous.post.data.title}</span>
-          </a>
-        ) : <span />}
-        {sectionNav.next && (
-          <a class="section-nav-link section-nav-next" href={getPostPath(sectionNav.next.post)}>
-            <span class="section-nav-direction">{sectionNav.next.label} →</span>
-            <span class="section-nav-title">{sectionNav.next.post.data.title}</span>
-          </a>
-        )}
-      </nav>
-    )}
-
-    <footer class="post-footer">
-      <a href="/posts">← Back to all posts</a>
-      {sectionContext && (
-        <a href={getSectionPath(sectionContext.section)}>All of {sectionContext.section.data.title} →</a>
+    <div class="post-after">
+      {post.data.tags.length > 0 && (
+        <div class="post-tags">
+          {post.data.tags.map((tag: string) => (
+            <a href={`/tags/${encodeURIComponent(tag)}`} class="tag">#{tag}</a>
+          ))}
+        </div>
       )}
-    </footer>
 
-    <Comments client:load term={post.data.commentsId ?? getPostSlug(post)} />
+      {sectionNav && (
+        <nav class="section-nav" aria-label={`More from ${sectionNav.sectionTitle}`}>
+          {sectionNav.previous && (
+            <a class="section-nav-link" href={getPostPath(sectionNav.previous.post)}>
+              <span class="section-nav-direction">← {sectionNav.previous.label}</span>
+              <span class="section-nav-title">{sectionNav.previous.post.data.title}</span>
+            </a>
+          )}
+          {sectionNav.next && (
+            <a class="section-nav-link section-nav-next" href={getPostPath(sectionNav.next.post)}>
+              <span class="section-nav-direction">{sectionNav.next.label} →</span>
+              <span class="section-nav-title">{sectionNav.next.post.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <footer class="post-footer">
+        <a href="/posts">← Back to all posts</a>
+        {sectionContext && (
+          <a href={getSectionPath(sectionContext.section)}>All of {sectionContext.section.data.title} →</a>
+        )}
+      </footer>
+
+      <Comments client:load term={post.data.commentsId ?? getPostSlug(post)} />
+    </div>
   </article>
 </BaseLayout>
 
@@ -182,146 +181,103 @@ const jsonLd = generateBlogPostingSchema({
 </script>
 
 <style>
-  .post-detail {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .post-header {
-    margin-bottom: 3rem;
-    text-align: center;
-  }
-
-
-  .post-header-content {
-    width: 100%;
-  }
-
-
-  .post-header h1 {
-    margin: 0 0 0.5rem 0;
-  }
-
   .post-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.4rem 0.75rem;
-    margin: 0.5rem 0;
+    gap: 0.5rem 0.75rem;
   }
 
   .post-date {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 1rem;
+    margin: 0 0.5rem 0 0;
   }
 
   .post-description {
-    margin: 1rem 0;
+    margin: 0 0 1rem;
+    max-width: 34em;
     font-size: 1.15rem;
     line-height: 1.45;
-    opacity: 0.9;
   }
 
-  .post-video-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
-
-  /* Drawn at their size, but 44px tall to the touch without pushing the article down.
-     ::before, because ::after is the external-link icon. */
-  .post-video-links a,
-  .tag {
-    position: relative;
-  }
-
-  .post-video-links a::before,
-  .tag::before {
-    content: '';
-    position: absolute;
-    inset: -6px 0;
-  }
-
-  .post-video-links a {
-    padding: 0.4rem 0.9rem;
-    border: 1px solid currentColor;
+  .post-video-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 2px solid var(--cover-edge);
     border-radius: 999px;
     color: inherit;
-    font-size: 1rem;
+    font-weight: 700;
     text-decoration: none;
   }
 
-  .post-video-links a:hover {
-    background: var(--tint-strong);
-  }
-
-  /* The panel over a hero is always dark, so the theme's tint would vanish in light mode. */
-  .hero .post-video-links a:hover {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .post-tags {
-    margin-top: 1.5rem;
-    display: flex;
-    gap: 0.75rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    display: inline-block;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--control);
-    border-radius: 999px;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .tag:hover {
-    background: var(--primary);
-    color: var(--bg);
-  }
-
-  .hero .tag {
-    border-color: rgba(255, 255, 255, 0.8);
-    color: #fff;
-    background: rgba(0, 0, 0, 0.2);
-  }
-
-  .hero .tag:hover {
-    background: #fff;
-    color: #111;
-    border-color: #fff;
+  .post-video-link:hover {
+    background: color-mix(in srgb, var(--cover-edge) 25%, transparent);
+    opacity: 1;
   }
 
   .post-content {
-    margin: 3rem auto;
+    margin: 2.75rem auto;
+  }
+
+  /* As wide as the article's text on desktop. */
+  .post-after {
+    max-width: 590px;
+    margin: 0 auto;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--control);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .tag:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    opacity: 1;
   }
 
   .section-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
 
   .section-nav-link {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--control);
-    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    border-radius: 18px;
+    background: var(--cover);
+    color: var(--text);
     text-decoration: none;
   }
 
   .section-nav-link:hover {
-    border-color: var(--primary);
+    opacity: 1;
+  }
+
+  .section-nav-link:hover .section-nav-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .section-nav-link:only-child {
+    grid-column: 1 / -1;
   }
 
   .section-nav-next {
@@ -333,7 +289,10 @@ const jsonLd = generateBlogPostingSchema({
   }
 
   .section-nav-title {
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
   }
 
   .post-footer {
@@ -355,6 +314,10 @@ const jsonLd = generateBlogPostingSchema({
   }
 
   @media (max-width: 640px) {
+    .post-content {
+      margin: 1.6rem auto 2.25rem;
+    }
+
     .section-nav {
       grid-template-columns: 1fr;
     }
@@ -362,10 +325,6 @@ const jsonLd = generateBlogPostingSchema({
 </style>
 
 <style is:global>
-  main.page-content {
-    padding-top: 0;
-  }
-
   /* The element being read aloud by the Listen player. */
   .is-being-read {
     border-radius: 4px;

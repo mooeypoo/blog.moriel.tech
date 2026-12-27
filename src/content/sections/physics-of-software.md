@@ -1,6 +1,7 @@
 ---
 title: The Physics of Software
 description: Real physics, and what it says about your codebase.
+color: blue
 itemLabel: Episode
 links:
   - { label: Watch on YouTube, href: https://youtube.com/playlist?list=PLPFBrKa08O-8&si=X27yYwr-uvas5I0S }
