@@ -269,9 +269,18 @@ The second step of the redesign (D23). Layouts stay the same until the covers (P
 - [x] Tested in headless Chrome with the production build, the same way as PR 20.
 - [ ] Preview: look at the home page and a post on a phone and on desktop, in both themes; start Listen; check the comments.
 
+### PR 22: Covers
+
+- [x] Posts and section pages open on a full-width cover: pink for Engineering at Speed, blue for The Physics of Software, lilac for posts outside a section. The site header takes the same color.
+- [x] Each section sets its color with `color` in its frontmatter (lilac by default); documented in FRONTMATTER.md.
+- [x] The post's picture sits beside the title, uncovered, instead of behind a dark panel.
+- [x] Tags move from the header to the end of the article, so the article starts sooner.
+- [x] Previous and next posts are blocks in the section's color.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20.
+- [ ] Preview: a post from each section and one outside, on a phone and on desktop, in both themes; start Listen.
+
 ### Redesign, next PRs (D23)
 
-- [ ] PR 22: covers for posts and sections, with a color per section and lilac as the default.
 - [ ] PR 23: list of headings beside the article, or behind a button on small screens. Keep it outside `.post-content`, so Listen doesn't read it.
 - [ ] PR 24: home, posts, and tag pages.
 - [ ] PR 25: social cards.

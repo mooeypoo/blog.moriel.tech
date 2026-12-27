@@ -1,0 +1,103 @@
+/* Colors work with --text on top in both themes: at least 10:1, and 4:1 for --cover-edge borders. */
+[data-cover='lilac'] {
+  --cover: #43296b;
+  --cover-edge: #a98ad6;
+}
+
+[data-cover='pink'] {
+  --cover: #5c1547;
+  --cover-edge: #d98bbd;
+}
+
+[data-cover='blue'] {
+  --cover: #0d4159;
+  --cover-edge: #6fb4d3;
+}
+
+html.light-theme [data-cover='lilac'] {
+  --cover: #d9c2f5;
+  --cover-edge: #5b3a86;
+}
+
+html.light-theme [data-cover='pink'] {
+  --cover: #ffb0d3;
+  --cover-edge: #7a2a5c;
+}
+
+html.light-theme [data-cover='blue'] {
+  --cover: #a6e0fb;
+  --cover-edge: #1d5a75;
+}
+
+.cover {
+  display: grid;
+  gap: 1rem 3.25rem;
+  align-items: center;
+  padding: 1.75rem 0 2.75rem;
+  color: var(--text);
+  /* The softer text color is too faint on a cover. */
+  --text-muted: var(--text);
+  /* Paints the color to the edges of the window without making the page scroll sideways. */
+  border-image: linear-gradient(var(--cover) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+.cover.has-image {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.cover-text > :last-child {
+  margin-bottom: 0;
+}
+
+.cover h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 3.9vw, 3.5rem);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.cover .section-label {
+  margin-bottom: 0.9rem;
+}
+
+.cover p {
+  text-wrap: pretty;
+}
+
+.cover picture {
+  display: block;
+}
+
+.cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+/* The cover starts right under the site header. */
+main.page-content:has(.cover) {
+  padding-top: 0;
+}
+
+@media (max-width: 800px) {
+  .cover {
+    padding: 0.75rem 0 1.4rem;
+  }
+
+  .cover.has-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover h1 {
+    margin-bottom: 0.7rem;
+    font-size: 2.05rem;
+  }
+
+  /* A slimmer picture, so the article starts higher. */
+  .cover-image {
+    aspect-ratio: 9 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+}

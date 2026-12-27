@@ -1,6 +1,7 @@
 ---
 title: Engineering at Speed
 description: Engineering judgment for a fast-moving industry.
+color: pink
 itemLabel: Chapter
 unordered: exclude
 ---

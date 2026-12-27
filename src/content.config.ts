@@ -47,7 +47,7 @@ const posts = defineCollection({
     section: reference('sections').optional(),
     // Position and displayed number within the section ("Episode 4"). Never part of the URL.
     order: z.number().int().positive().optional(),
-    // YouTube URL or ID: header buttons, plus an embed at the top unless the body places it
+    // YouTube URL or ID: cover buttons, plus an embed at the top unless the body places it
     // (a bare URL on its own line) or `videoEmbed` is false (docs/ROADMAP.md D15).
     video: z
       .string()
@@ -69,8 +69,10 @@ const sections = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
-    // Landing page header image, and its social card's background.
+    // Landing page cover image, and its social card's background.
     hero: image().optional(),
+    // Cover color of the section's page and posts, in both themes (styles/cover.css).
+    color: z.enum(['lilac', 'pink', 'blue']).default('lilac'),
     // Labels a post's `order`: "Episode 4", "Chapter 3".
     itemLabel: z.string(),
     // `exclude` keeps posts without `order` out of the reading sequence (e.g. book announcements).
