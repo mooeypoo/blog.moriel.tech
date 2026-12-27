@@ -527,8 +527,8 @@ const { slug, words } = Astro.props
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
     border-radius: 50%;
     background: var(--primary);
@@ -598,8 +598,8 @@ const { slug, words } = Astro.props
   .listen-icon-button {
     display: grid;
     place-items: center;
-    min-width: 2.25rem;
-    height: 2.25rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
     border: 1px solid var(--outline);
     border-radius: 50%;
     background: none;
@@ -620,7 +620,7 @@ const { slug, words } = Astro.props
 
   .listen-setting select {
     max-width: 9rem;
-    height: 2.25rem;
+    height: 2.75rem;
     padding: 0 0.4rem;
     border: 1px solid var(--outline);
     border-radius: 999px;
@@ -653,9 +653,18 @@ const { slug, words } = Astro.props
       display: none;
     }
 
+    .listen-bar {
+      column-gap: 0.25rem;
+    }
+
     .listen-controls {
       flex: 1;
+      gap: 0.25rem;
       justify-content: space-between;
+    }
+
+    .listen-setting select {
+      padding: 0 0.15rem;
     }
   }
 </style>

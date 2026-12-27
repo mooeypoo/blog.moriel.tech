@@ -232,6 +232,20 @@ const jsonLd = generateBlogPostingSchema({
     margin-top: 1.25rem;
   }
 
+  /* Drawn at their size, but 44px tall to the touch without pushing the article down.
+     ::before, because ::after is the external-link icon. */
+  .post-video-links a,
+  .tag {
+    position: relative;
+  }
+
+  .post-video-links a::before,
+  .tag::before {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+
   .post-video-links a {
     padding: 0.4rem 0.9rem;
     border: 1px solid currentColor;
@@ -316,7 +330,6 @@ const jsonLd = generateBlogPostingSchema({
 
   .section-nav-direction {
     font-size: 0.85rem;
-    opacity: 0.75;
   }
 
   .section-nav-title {
@@ -362,9 +375,12 @@ const jsonLd = generateBlogPostingSchema({
 
 
   .blog-prose {
+    /* About 65 characters a line on desktop (ROADMAP D22). In em, so it follows the text size. */
+    max-width: 29.5em;
     font-family: var(--font-roboto);
-    line-height: 1.7;
-    max-width: 85ch;
+    font-size: 1.175rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
   }
 
   .blog-prose h1,
@@ -374,8 +390,8 @@ const jsonLd = generateBlogPostingSchema({
   .blog-prose h5,
   .blog-prose h6 {
     font-family: var(--font-merriweather);
-    margin-top: 1.5em;
-    margin-bottom: 0.5em;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   .blog-prose h1 {
@@ -383,24 +399,46 @@ const jsonLd = generateBlogPostingSchema({
     font-weight: 700;
   }
 
+  /* More space above than below ties a heading to the text it introduces. */
   .blog-prose h2 {
-    font-size: 1.5rem;
+    margin: 2em 0 0.6em;
+    font-size: 1.75rem;
     font-weight: 700;
   }
 
   .blog-prose h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    margin: 1.8em 0 0.5em;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  /* As large as the text, so the sans and a softer color set it apart from an h3. */
+  .blog-prose h4 {
+    margin: 1.7em 0 0.4em;
+    font-family: var(--font-roboto);
+    font-size: 1.175rem;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--text) 72%, var(--bg));
+  }
+
+  .blog-prose h2 + h3,
+  .blog-prose h3 + h4 {
+    margin-top: 1em;
   }
 
   .blog-prose p {
-    margin-bottom: 1em;
+    margin-bottom: 1.1em;
   }
 
   .blog-prose ul,
   .blog-prose ol {
-    margin-left: 2em;
-    margin-bottom: 1em;
+    margin: 0 0 1.1em;
+    padding-left: 1.3em;
+  }
+
+  /* Room for two-digit numbers. */
+  .blog-prose ol {
+    padding-left: 1.7em;
   }
 
   .blog-prose li {
@@ -448,7 +486,7 @@ const jsonLd = generateBlogPostingSchema({
     height: auto;
     display: block;
     margin: 2em auto;
-    padding: 1.5em;
+    padding: 0.5rem;
     border: 2px solid var(--outline);
     border-radius: 8px;
     background: var(--tint);
@@ -528,7 +566,8 @@ const jsonLd = generateBlogPostingSchema({
     text-align: center;
     margin-top: -1.5em;
     margin-bottom: 1em;
-    font-size: 0.8em;
+    font-size: 0.95rem;
+    line-height: 1.5;
     font-style: italic;
     opacity: 0.8;
   }
@@ -546,5 +585,24 @@ const jsonLd = generateBlogPostingSchema({
     padding-left: 1rem;
     border-left: 3px solid var(--primary);
     opacity: 0.9;
+  }
+
+  @media (max-width: 640px) {
+    .blog-prose {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .blog-prose h2 {
+      font-size: 1.5rem;
+    }
+
+    .blog-prose h3 {
+      font-size: 1.25rem;
+    }
+
+    .blog-prose h4 {
+      font-size: 1.1rem;
+    }
   }
 </style>

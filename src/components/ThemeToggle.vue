@@ -126,7 +126,8 @@ function applyTheme() {
 .header-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  /* With the 44px buttons, the header stays as tall as it was. */
+  padding: 0.75rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -143,7 +144,9 @@ function applyTheme() {
   display: none;
   background: none;
   border: none;
-  padding: 0.5rem;
+  width: 44px;
+  height: 44px;
+  padding: 12px 10px;
   cursor: pointer;
   color: inherit;
 }
@@ -244,7 +247,9 @@ function applyTheme() {
 .theme-toggle {
   background: none;
   border: none;
-  padding: 0.5rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   cursor: pointer;
   color: inherit;
   display: flex;
@@ -280,10 +285,11 @@ html.light-theme .icon-moon {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }
 
 .mobile-drawer a {
+  display: block;
+  padding: 0.6rem 0;
   text-decoration: none;
   color: inherit;
 }
