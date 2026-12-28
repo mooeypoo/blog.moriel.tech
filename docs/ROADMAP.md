@@ -29,10 +29,11 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D17 | Generated audio is deployed by GitHub Actions to this repo's GitHub Pages site (`mooeypoo.github.io/blog.moriel.tech`), never committed to git, and tied to a hash of each post's spoken text; it's regenerated automatically after merge when that text or the voice changes. | No second repo, deploy key, or DNS; no binaries in git history; free; stale audio can never play over an edited post. |
 | D18 | Every post gets audio by default; `listen: false` opts out. | Generation is cheap and automatic, so opting in per post would only be something to forget. |
 | D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, on the page's cover color, beside its picture when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
-| D20 | Listen is secondary to the text: a small pill beside the date and reading time starts it, and the full controls appear only while listening, in a bar at the bottom of the screen. | The dedicated player between the header and the article read as if audio were the main way to take in the post. Readers know this pattern from news sites and Medium, and the article starts right after the header. |
+| D20 | Listen is secondary to the text: a small button beside the date and reading time starts it, and the full controls appear only while listening, in a bar at the bottom of the screen. | The dedicated player between the header and the article read as if audio were the main way to take in the post. Readers know this pattern from news sites and Medium, and the article starts right after the header. |
 | D21 | The home page shows every section as a card, including sections without posts ("Coming soon", with their RSS feed); the nav still hides those (D9). The latest post is featured automatically, with no `featured` field until one is needed. | Sections are the blog's most distinctive content, and a coming-soon card lets the book build an audience before its first chapter. Featuring the latest post needs no upkeep. |
 | D22 | Article text is 1.25rem (1.15rem on phones; Familjen Grotesk is drawn small) in a column of 65 to 70 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
 | D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
+| D24 | On a post's cover, buttons look like what they do. What acts on the page (Listen, In this post) is plain text with an icon, by the date. The links to YouTube (Watch on YouTube, Subscribe) are a pair in a strip under the picture. | As four matching pills they were hard to tell apart, most of all on phones. |
 
 ## Open questions
 
@@ -305,6 +306,13 @@ The last step of the redesign (D23).
 - [x] Anybody is a little wider here than on the site: the card renderer needs a WOFF file, and those come in the normal width only.
 - [x] Cards for every post and each kind of page checked by eye.
 - [ ] After merging, check one post's card in a link preview. Networks keep the old image for a while.
+
+### PR 26: Quieter post header
+
+- [x] Listen and In this post are plain icon buttons; Watch on YouTube and Subscribe sit in a strip under the picture (D24).
+- [x] Tested in headless Chrome with the production build: 320px to 1280px wide, light and dark, the open list, Listen playing, keyboard focus.
+- [ ] Preview: a post with a video and one without, on a phone and on desktop.
+- [ ] Moriel, later: decide whether Listen needs more emphasis, or whether Listen and In this post should move closer to the article.
 
 ### Later (not yet split into PRs)
 

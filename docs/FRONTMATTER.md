@@ -38,7 +38,7 @@ listen: true
 | `display` | `image` | A different image for cards and social previews. |
 | `section` | none | The post's section, e.g. `physics-of-software` (a file in `src/content/sections`). Adds the section label, prev/next links, and the post to the section page and feed. |
 | `order` | none | Number within the section: shown as "Episode 1" / "Chapter 3" and sets the reading order. Never in the URL; must be unique within the section. Without it, the post follows the numbered ones by date. |
-| `video` | none | YouTube URL or ID. Adds **Watch on YouTube** and **Subscribe** buttons and embeds the video at the top, unless the post places it itself (a bare YouTube URL on its own line). |
+| `video` | none | YouTube URL or ID. Adds **Watch on YouTube** and **Subscribe** links under the cover picture and embeds the video at the top, unless the post places it itself (a bare YouTube URL on its own line). |
 | `videoEmbed` | `true` | `false` keeps the video buttons but skips the embed. |
 | `listen` | `true` | `false` removes the Listen player and skips audio generation for the post. |
 | `slug` | from filename | Overrides the URL slug. Filenames may start with a date (`2026-06-foo.md`); it's dropped from the URL. |

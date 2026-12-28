@@ -24,7 +24,10 @@ const LABEL = 'In this post'
   </nav>
 ) : (
   <details class="headings-button" data-headings-button>
-    <summary>{LABEL}</summary>
+    <summary class="cover-tool">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h2M6 3h9M1 8h2M6 8h9M1 13h2M6 13h9" /></svg>
+      {LABEL}
+    </summary>
     <nav aria-label={LABEL}>
       <ul>
         {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
@@ -124,26 +127,14 @@ const LABEL = 'In this post'
   }
 
   .headings-button summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 2px solid var(--cover-edge);
-    border-radius: 999px;
-    font-weight: 700;
     list-style: none;
-    cursor: pointer;
   }
 
   .headings-button summary::-webkit-details-marker {
     display: none;
   }
 
-  .headings-button summary:hover {
-    background: color-mix(in srgb, var(--cover-edge) 25%, transparent);
-  }
-
-  /* Opens over the page, as wide as the row of buttons (`.post-meta`). */
+  /* Opens over the page, as wide as the row of tools (`.post-meta`). */
   .headings-button nav {
     position: absolute;
     z-index: 3;
