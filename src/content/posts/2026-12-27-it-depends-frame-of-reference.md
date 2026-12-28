@@ -1,12 +1,12 @@
 ---
-title: "Software's “It Depends” Isn’t a Dodge. It’s Physics."
+title: Software's "It Depends" Isn't a Dodge. It's Physics.
 date: 2026-12-27
 tags:
   - Architecture
   - Localization
 section: physics-of-software
 order: 3
-description: "Ask an expert, get “it depends.” It’s the most precise answer in software, and Galileo knew why in 1632. Here’s how to read the frame behind any advice."
+description: Ask an expert, get "it depends." It's the most precise answer in software, and Galileo knew why in 1632. Here's how to read the frame behind any advice.
 image: ../../assets/images/posts/it-depends-frame-of-reference.jpg
 video: 3El6r5OmYXM
 ---
