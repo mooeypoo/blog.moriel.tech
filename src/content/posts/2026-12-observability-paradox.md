@@ -65,7 +65,7 @@ Werner Heisenberg used exactly this picture [in 1927](https://doi.org/10.1007/BF
 
 (A quick honesty note for the physics folks: Heisenberg's microscope is the *observer effect*, and the uncertainty principle he's famous for [turns out to go deeper](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.109.100404) than "the photon bumped it." Whether that fuzziness is a limit on our measuring or a fact about reality itself is a whole other conversation, and it's getting its own episode. For today, the microscope is all we need.)
 
-It also isn't just about light. You can measure particles by colliding other particles into them, or with magnetic fields, or with radio waves, which are [still photons, just a different flavor](https://science.nasa.gov/ems/). Every one of those runs into the same wall. To observe something, you have to interact with it. There is no interaction-free way to look.
+It also isn't just about light. You can measure particles by colliding other particles into them, or with magnetic fields, or with radio waves, which are [still photons, just a different flavor](https://science.nasa.gov/ems/). Every one of those runs into the same wall. To observe something, you have to interact with it. There's no free way to look.
 
 So the rule, in plain terms: **you can't measure something without changing it, and the smaller and more precise the thing, the more that change costs you.**
 
@@ -110,7 +110,7 @@ So the obvious move is to measure it right where it happens:
 ```js
 function t(key, locale) {
   const translated = messages[locale]?.[key];
-  if (translated === undefined) {
+  if (translated == null) {
     metrics.increment('i18n.missing', { locale, key });
     logger.warn(`Missing translation: ${key} (${locale})`);
     return messages.en[key];
