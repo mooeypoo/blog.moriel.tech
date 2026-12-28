@@ -1,6 +1,6 @@
 ---
 title: "Software's “It Depends” Isn’t a Dodge. It’s Physics."
-date: 2026-10-18
+date: 2026-12-27
 tags:
   - Architecture
   - Localization
