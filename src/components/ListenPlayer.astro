@@ -183,6 +183,8 @@ const { slug, words } = Astro.props
       this.audio.preload = 'none'
       this.audio.src = new URL(entry.file, AUDIO_BASE_URL).href
       this.audio.addEventListener('timeupdate', () => {
+        // Stopping rewinds, which reports a new time too; following it would scroll to the title.
+        if (this.audio.paused && this.index === -1) return
         const index = this.indexAt(this.audio.currentTime)
         if (index !== this.index) {
           this.index = index
@@ -453,10 +455,14 @@ const { slug, words } = Astro.props
     if (speech) speech.rate = Number(rateSelect.value)
 
     for (const button of [playButton, pill]) button.addEventListener('click', () => (state === 'playing' ? pause() : play()))
-    // The bar disappears on stop, so focus returns to where listening started.
+    // The bar disappears on stop, so focus moves to the paragraph being read: the pill is at the
+    // top of the page, and focusing it would scroll the reader away from where they are.
     stopButton.addEventListener('click', () => {
+      const current = highlighted as HTMLElement | undefined
       stop()
-      pill.focus()
+      if (!current) return pill.focus({ preventScroll: true })
+      current.tabIndex = -1
+      current.focus({ preventScroll: true })
     })
     prevButton.addEventListener('click', () => jump(-1))
     nextButton.addEventListener('click', () => jump(1))
