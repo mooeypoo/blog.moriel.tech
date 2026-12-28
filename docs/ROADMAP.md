@@ -28,9 +28,11 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D16 | Header nav links open in the same tab, including About and Contact on moriel.tech; the new-tab rule applies to links in content and the footer. | The nav moves between Moriel's own sites; opening a new tab there would feel like leaving rather than navigating. |
 | D17 | Generated audio is deployed by GitHub Actions to this repo's GitHub Pages site (`mooeypoo.github.io/blog.moriel.tech`), never committed to git, and tied to a hash of each post's spoken text; it's regenerated automatically after merge when that text or the voice changes. | No second repo, deploy key, or DNS; no binaries in git history; free; stale audio can never play over an edited post. |
 | D18 | Every post gets audio by default; `listen: false` opts out. | Generation is cheap and automatic, so opting in per post would only be something to forget. |
-| D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, over the page's hero image when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
+| D19 | Every page's social preview (`og:image`) is a generated branded card: title, section and episode, and site name, on the page's cover color, beside its picture when it has one. Feeds and structured data keep the original photos. | A consistent, readable preview in every feed; the photos stay where full images are expected. |
 | D20 | Listen is secondary to the text: a small pill beside the date and reading time starts it, and the full controls appear only while listening, in a bar at the bottom of the screen. | The dedicated player between the header and the article read as if audio were the main way to take in the post. Readers know this pattern from news sites and Medium, and the article starts right after the header. |
 | D21 | The home page shows every section as a card, including sections without posts ("Coming soon", with their RSS feed); the nav still hides those (D9). The latest post is featured automatically, with no `featured` field until one is needed. | Sections are the blog's most distinctive content, and a coming-soon card lets the book build an audience before its first chapter. Featuring the latest post needs no upkeep. |
+| D22 | Article text is 1.25rem (1.15rem on phones; Familjen Grotesk is drawn small) in a column of 65 to 70 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
+| D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
 
 ## Open questions
 
@@ -240,6 +242,69 @@ Generated at build time (Satori renders the layout, `sharp` rasterizes), 1200×6
 - [x] Tested in headless Chrome with the production build: light and dark at desktop and phone widths, a section with and without a hero image, no console or CSP errors.
 - [ ] Moriel: review the intro text (drafted by Claude).
 - [ ] Preview: the home page on a phone and on desktop, in both themes.
+
+### PR 20: Easier reading
+
+The first step of the redesign (D23), in the current colors and fonts.
+
+- [x] Article text is larger and its lines shorter (D22): about 65 characters a line on desktop instead of about 105.
+- [x] Lists start 24px in instead of 72px, a fifth of a phone's text column.
+- [x] Clearer heading levels, with more space above a heading than below it; an h4 no longer looks like bold text.
+- [x] Real italics (Roboto) instead of slanted upright letters.
+- [x] Slimmer frames around post images, so they stay large in the narrower column; `sizes` matches the new column.
+- [x] Buttons, chips, and menu and footer links are at least 44px tall to the touch. In the post header only the touch area grows, so the article starts where it did.
+- [x] The light theme's link blue is deeper (4.4:1 → 5.5:1), and labels that faded below 4.5:1 are readable.
+- [x] Tested in headless Chrome with the production build: every page type in light and dark at 1440px and 390px, and in dark at 320px; axe finds no WCAG AA problems, no sideways scroll, no console or CSP errors, and every post's spoken text still matches its published audio.
+- [ ] Preview: read a post on a phone and on desktop, in both themes; start Listen.
+
+### PR 21: New type and colors
+
+The second step of the redesign (D23). Layouts stay the same until the covers (PR 22).
+
+- [x] Anybody for page titles and main headings, Familjen Grotesk for everything else, Inconsolata for code. Self-hosted, as before.
+- [x] Fallback fonts sized by hand to match, because the ones Astro generates for these two fonts are far off. Text shouldn't jump while the fonts load.
+- [x] Plum and lilac palette in both themes, with separate colors for softer text, control borders, and keyboard focus, instead of opacity.
+- [x] Titles in lists use the text color; color is kept for links.
+- [x] The menu button shows up to 1080px wide, where the full menu used to wrap onto more lines.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20.
+- [ ] Preview: look at the home page and a post on a phone and on desktop, in both themes; start Listen; check the comments.
+
+### PR 22: Covers
+
+- [x] Posts and section pages open on a full-width cover: pink for Engineering at Speed, blue for The Physics of Software, lilac for posts outside a section. The site header takes the same color.
+- [x] Each section sets its color with `color` in its frontmatter (lilac by default); documented in FRONTMATTER.md.
+- [x] The post's picture sits beside the title, uncovered, instead of behind a dark panel.
+- [x] Tags move from the header to the end of the article, so the article starts sooner.
+- [x] Previous and next posts are blocks in the section's color.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20.
+- [ ] Preview: a post from each section and one outside, on a phone and on desktop, in both themes; start Listen.
+
+### PR 23: List of headings
+
+- [x] On wide screens (1180px and up), the post's main headings stay beside the article and mark the section being read.
+- [x] Below that, an "In this post" button on the cover opens the same list. It closes on a choice, a click elsewhere, or Escape.
+- [x] Shown on posts with at least two main headings, and kept outside `.post-content`, so Listen doesn't read it and no audio is regenerated.
+- [x] Jumps scroll smoothly only for readers who haven't asked for reduced motion.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20, plus the list itself by mouse and keyboard.
+- [ ] Preview: jump to a heading on a phone and on desktop.
+
+### PR 24: Home, posts, and tag pages
+
+- [x] The lilac cover on the home page, `/posts`, `/tags`, and each tag's page. Same sections and addresses as before.
+- [x] Home: each series is a full-width block in its own color.
+- [x] In lists, a small square in the section's color sits beside its name.
+- [x] `/tags` shows tags as buttons with their number of posts, the most used first, as on the home page.
+- [x] Tested in headless Chrome with the production build, the same way as PR 20.
+- [ ] Preview: these pages on a phone and on desktop, in both themes.
+
+### PR 25: Social cards
+
+The last step of the redesign (D23).
+
+- [x] Social cards use the cover colors and the new fonts, with the picture beside the title instead of darkened behind it.
+- [x] Anybody is a little wider here than on the site: the card renderer needs a WOFF file, and those come in the normal width only.
+- [x] Cards for every post and each kind of page checked by eye.
+- [ ] After merging, check one post's card in a link preview. Networks keep the old image for a while.
 
 ### Later (not yet split into PRs)
 

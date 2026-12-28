@@ -11,7 +11,7 @@ date: 2026-06-19                               # required; shown on the post and
 description: One or two sentences.             # required; cards, social previews, RSS
 tags:
   - Architecture
-image: ../../assets/images/posts/hero.png      # hero image
+image: ../../assets/images/posts/hero.png      # cover picture
 section: physics-of-software                   # one section per post
 order: 1                                       # "Episode 1" within the section
 video: jA82t0UIvhM                             # YouTube URL or ID
@@ -34,7 +34,7 @@ listen: true
 |---|---|---|
 | `tags` | `[]` | Topics across the whole blog; each gets a `/tags/<tag>` page. |
 | `draft` | `false` | `true` hides the post everywhere (pages, lists, RSS, audio). |
-| `image` | none | Hero image behind the post header. Use a path into `src/assets` so it's optimized. |
+| `image` | none | Picture beside the title, on the post's cover. Use a path into `src/assets` so it's optimized. |
 | `display` | `image` | A different image for cards and social previews. |
 | `section` | none | The post's section, e.g. `physics-of-software` (a file in `src/content/sections`). Adds the section label, prev/next links, and the post to the section page and feed. |
 | `order` | none | Number within the section: shown as "Episode 1" / "Chapter 3" and sets the reading order. Never in the URL; must be unique within the section. Without it, the post follows the numbered ones by date. |
@@ -58,6 +58,7 @@ The filename is the section's ID and URL: `physics-of-software.md` → `/physics
 title: The Physics of Software
 description: Real physics, and what it says about your codebase.
 hero: ../../assets/images/sections/physics-of-software.png
+color: blue
 itemLabel: Episode
 unordered: include
 links:
@@ -70,7 +71,8 @@ Intro text, in Markdown…
 |---|---|---|
 | `title` | yes | Section name, used in the nav, labels, and feed. |
 | `description` | yes | Shown under the title on the landing page and on the section's card on the home page. |
-| `hero` | no | Image behind the landing page header, at the top of the section's card on the home page, and behind its social card. Put it in `src/assets` so it's optimized. Without one, the header and card are plain. |
+| `color` | no (`lilac`) | Cover color for the section's page and its posts, and its color on the home page and in lists: `lilac`, `pink`, or `blue`. Posts without a section are lilac. The colors for each theme are in `src/styles/cover.css`; a new one also needs adding to the schema and to `BaseLayout.astro`. |
+| `hero` | no | Picture on the landing page's cover, at the top of the section's card on the home page, and on its social card. Put it in `src/assets` so it's optimized. Without one, the cover is just the title and the card is plain. |
 | `itemLabel` | yes | Word for numbered posts: `Episode`, `Chapter`. |
 | `unordered` | no (`include`) | `exclude` keeps posts without `order` out of the reading sequence; they're listed under **Updates** instead. |
 | `links` | no | Buttons on the landing page; also listed on the section's home page card. |

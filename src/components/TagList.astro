@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  posts: CollectionEntry<'posts'>[]
+  large?: boolean
+}
+
+const { posts, large = false } = Astro.props
+
+const counts = new Map<string, number>()
+for (const post of posts) {
+  for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1)
+}
+// Most used first.
+const tags = [...counts].sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
+---
+
+<ul class:list={['tag-list', { large }]}>
+  {tags.map(([tag, count]) => (
+    <li>
+      <a href={`/tags/${encodeURIComponent(tag)}`}>
+        #{tag} <span class="tag-count">{count}<span class="sr-only"> {count === 1 ? 'post' : 'posts'}</span></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .tag-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--control);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .tag-list a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    opacity: 1;
+  }
+
+  .large a {
+    min-height: 52px;
+    padding: 0 1.3rem;
+    font-size: 1.15rem;
+  }
+
+  .tag-count {
+    color: var(--text-muted);
+  }
+</style>

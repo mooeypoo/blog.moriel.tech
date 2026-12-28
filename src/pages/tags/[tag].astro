@@ -1,6 +1,7 @@
 ---
 import { getCardUrl, tagCardPath } from '../../lib/social-cards'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import Cover from '../../components/Cover.astro'
 import BrowseLinks from '../../components/BrowseLinks.astro'
 import PostList from '../../components/PostList.astro'
 import { filterEntriesByTag, getPublishedPosts, getUniqueTags } from '../../lib/content'
@@ -24,12 +25,12 @@ const title = `Posts tagged with "${tag}"`
 const description = `All posts tagged with ${tag} on Moriel's Blog.`
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} ogImage={getCardUrl(tagCardPath(tag))}>
-  <section class="tag-posts-container">
-    <header class="tag-header">
+<BaseLayout title={title} description={description} canonical={canonical} ogImage={getCardUrl(tagCardPath(tag))} cover="lilac">
+  <section>
+    <Cover>
       <h1>Posts tagged <em>#{tag}</em></h1>
       <p class="tag-count">{filteredPosts.length} {filteredPosts.length === 1 ? 'post' : 'posts'}</p>
-    </header>
+    </Cover>
 
     <BrowseLinks posts={posts} current={`/tags/${encodeURIComponent(tag)}`} />
 
@@ -42,34 +43,13 @@ const description = `All posts tagged with ${tag} on Moriel's Blog.`
 </BaseLayout>
 
 <style>
-  .tag-posts-container {
-    max-width: 860px;
-    margin: 0 auto;
-  }
-
-  .tag-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .tag-header h1 {
-    margin: 0;
-    word-break: break-word;
-  }
-
-  .tag-header em {
-    color: var(--primary);
+  em {
     font-style: normal;
   }
 
   .tag-count {
     margin: 0;
-    font-size: 0.9rem;
-    opacity: 0.8;
+    font-size: 1.15rem;
   }
 
   .back-link {

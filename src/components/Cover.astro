@@ -1,0 +1,35 @@
+---
+// The colored opening of posts and section pages (ROADMAP D23). The color comes from the page's
+// `cover` (BaseLayout), which also tints the site header above it.
+import { Picture } from 'astro:assets'
+import { normalizeImageUrl, type PostImage } from '../lib/content'
+
+interface Props {
+  image?: PostImage
+  class?: string
+}
+
+const { image, class: className } = Astro.props
+const widths = typeof image === 'object'
+  ? [480, 720, 960, 1280].filter((width) => width < image.width).concat(Math.min(image.width, 1280))
+  : []
+---
+
+<header class:list={['cover', className, { 'has-image': Boolean(image) }]}>
+  <div class="cover-text"><slot /></div>
+  {typeof image === 'object' ? (
+    <Picture
+      class="cover-image"
+      src={image}
+      alt=""
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[...new Set(widths)]}
+      sizes="(min-width: 801px) 460px, calc(100vw - 2rem)"
+      loading="eager"
+      fetchpriority="high"
+    />
+  ) : (
+    image && <img class="cover-image" src={normalizeImageUrl(image)} alt="" fetchpriority="high" />
+  )}
+</header>

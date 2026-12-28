@@ -9,7 +9,7 @@ This is a personal blog built with Astro. If you want to see the live blog, visi
 
 ## Runtime Requirements
 
-- Node.js 22.12.0 or newer (Astro 6 requirement)
+- Node.js 22.23.4 or newer (Astro 7.4 requirement); `.nvmrc` has the version CI and Netlify use
 
 ## 🧞 Commands
 

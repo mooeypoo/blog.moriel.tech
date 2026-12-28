@@ -5,9 +5,12 @@ import Footer from '../components/Footer.astro'
 import { resolveSocialImage } from '../lib/seo'
 import { CARD_HEIGHT, CARD_WIDTH, getCardUrl } from '../lib/social-cards'
 import { getNavSections, getSectionPath } from '../lib/sections'
+import '../styles/cover.css'
 import { themeInitScript } from '../lib/theme-init.mjs'
 
 interface Props {
+  /** Colors the cover and the site header; without it the header keeps the page's own color. */
+  cover?: 'lilac' | 'pink' | 'blue'
   title?: string
   description?: string
   canonical?: string
@@ -17,6 +20,7 @@ interface Props {
 }
 
 const {
+  cover,
   title = 'Moriel Writes Tech',
   description = 'A blog about human-centered software development, experiences, thoughts, and learnings.',
   canonical = 'https://blog.moriel.tech',
@@ -62,17 +66,16 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="Moriel Writes Tech RSS" href="https://blog.moriel.tech/rss.xml" />
-    <Font cssVariable="--font-arimo" />
-    <Font cssVariable="--font-roboto" />
-    <Font cssVariable="--font-merriweather" />
-    <Font cssVariable="--font-inconsolata" />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-text" />
+    <Font cssVariable="--font-code" />
 
     <script defer data-domain="blog.moriel.tech" src="https://plausible.io/js/script.outbound-links.js"></script>
 
     <title>{title} - blog.moriel.tech</title>
     <slot name="head" />
   </head>
-  <body>
+  <body data-cover={cover}>
     <ThemeToggle client:load sections={navSections} />
     
     <main class="page-content">
@@ -84,29 +87,75 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
 </html>
 
 <style is:global>
+  /* Arial, resized to take the same room as the web fonts until they load (astro.config.mjs). */
+  @font-face {
+    font-family: AnybodyFallback;
+    font-weight: 800;
+    src: local('Arial Bold'), local('Liberation Sans Bold');
+    size-adjust: 104.5%;
+    ascent-override: 76.1%;
+    descent-override: 23%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: FamiljenFallback;
+    font-weight: 400;
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 94%;
+    ascent-override: 109%;
+    descent-override: 23.9%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: FamiljenFallback;
+    font-weight: 700;
+    src: local('Arial Bold'), local('Liberation Sans Bold');
+    size-adjust: 92%;
+    ascent-override: 111.4%;
+    descent-override: 24.5%;
+    line-gap-override: 0%;
+  }
+
   :root {
     color-scheme: dark;
-    --bg: #121212;
-    --surface: #212121;
-    --text: #ffffff;
-    --primary: #90caf9;
-    --outline: rgba(255, 255, 255, 0.2);
-    --divider: rgba(255, 255, 255, 0.1);
-    /* Translucent fills that lift a card or chip off the background in either theme. */
-    --tint: rgba(255, 255, 255, 0.05);
-    --tint-strong: rgba(255, 255, 255, 0.1);
+    --bg: #1c0a20;
+    --surface: #170818;
+    /* Headings and controls; running text is a step softer, details a step more. */
+    --text: #fbf2fb;
+    --text-soft: #ecd9ef;
+    --text-muted: #cdb1d2;
+    --primary: #ff5fa8;
+    --focus: #ffc83d;
+    /* --control outlines things people can use (3:1 or more); --outline and --divider only decorate. */
+    --control: #9466a0;
+    --outline: #52265c;
+    --divider: #52265c;
+    /* Fills that lift a card or chip off the background. */
+    --tint: #2e1336;
+    --tint-strong: #3d1c47;
   }
 
   html.light-theme {
     color-scheme: light;
-    --bg: #fafafa;
-    --surface: #f5f5f5;
-    --text: #212121;
-    --primary: #1976d2;
-    --outline: rgba(0, 0, 0, 0.2);
-    --divider: rgba(0, 0, 0, 0.1);
-    --tint: rgba(0, 0, 0, 0.03);
-    --tint-strong: rgba(0, 0, 0, 0.06);
+    --bg: #fdf9fd;
+    --surface: #f5eaf6;
+    --text: #1c0a20;
+    --text-soft: #2e1836;
+    --text-muted: #6f5276;
+    --primary: #b0125c;
+    --focus: #1c0a20;
+    --control: #94669f;
+    --outline: #e3cfe6;
+    --divider: #e3cfe6;
+    --tint: #f5eaf6;
+    --tint-strong: #ecdcee;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 
   /* A mask lets the icon follow the link color in both themes. */
@@ -134,7 +183,12 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
 
   html {
     scroll-padding-top: 100px;
-    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   * {
@@ -146,7 +200,8 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     min-height: 100vh;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-arimo);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
     line-height: 1.6;
     transition: background 0.3s, color 0.3s;
   }
@@ -157,23 +212,27 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     padding: 2rem 1.5rem 3rem;
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
   h1 {
-    font-family: var(--font-merriweather);
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.5rem;
     margin: 0 0 1rem 0;
   }
 
   h2 {
-    font-family: var(--font-merriweather);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.75rem;
     margin: 1.5rem 0 0.75rem 0;
   }
 
   h3 {
-    font-family: var(--font-merriweather);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 700;
     margin: 1.25rem 0 0.5rem 0;
   }
@@ -196,7 +255,7 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
   }
 
   code {
-    font-family: var(--font-inconsolata);
+    font-family: var(--font-code);
   }
 
   @media (max-width: 640px) {
@@ -205,11 +264,11 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 2rem;
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
     }
   }
 </style>

@@ -1,5 +1,5 @@
 // Social preview cards (og:image), rendered at build time (ROADMAP D19). Satori lays out the
-// text as SVG; sharp places it over the page's darkened hero image or a branded background.
+// text as SVG; sharp places it on the page's cover color, beside its picture when it has one.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
@@ -17,7 +17,16 @@ export interface SocialCard {
   eyebrow?: string
   description?: string
   image?: ImageMetadata | string
+  /** The section's cover color; lilac without one. */
+  color?: keyof typeof COVERS
 }
+
+// The light theme's colors: text and covers from BaseLayout.astro and styles/cover.css.
+const INK = '#1c0a20'
+const COVERS = { lilac: '#d9c2f5', pink: '#ffb0d3', blue: '#a6e0fb' }
+
+const PADDING = 60
+const PICTURE = { width: 520, height: 340, radius: 28 }
 
 export const getCardUrl = (path: string) => `/og/${path}.jpg`
 
@@ -69,9 +78,9 @@ let avatar: string | undefined
 
 function loadAssets() {
   fonts ??= [
-    { name: 'Merriweather', data: fontFile('merriweather/files/merriweather-latin-700-normal.woff'), weight: 700, style: 'normal' },
-    { name: 'Roboto', data: fontFile('roboto/files/roboto-latin-400-normal.woff'), weight: 400, style: 'normal' },
-    { name: 'Roboto', data: fontFile('roboto/files/roboto-latin-500-normal.woff'), weight: 500, style: 'normal' },
+    { name: 'Anybody', data: fontFile('anybody/files/anybody-latin-800-normal.woff'), weight: 800, style: 'normal' },
+    { name: 'Familjen Grotesk', data: fontFile('familjen-grotesk/files/familjen-grotesk-latin-400-normal.woff'), weight: 400, style: 'normal' },
+    { name: 'Familjen Grotesk', data: fontFile('familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff'), weight: 700, style: 'normal' },
   ]
   avatar ??= `data:image/jpeg;base64,${readFileSync(join(process.cwd(), 'public/moriel-320px.jpg')).toString('base64')}`
   return { fonts, avatar }
@@ -82,13 +91,13 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown): N
 
 const truncate = (text: string, length: number) => (text.length <= length ? text : `${text.slice(0, length - 1).trimEnd()}…`)
 
-function titleSize(title: string) {
-  if (title.length <= 40) return 68
-  if (title.length <= 70) return 58
-  return 48
+function titleSize(title: string, hasImage: boolean) {
+  if (hasImage) return title.length <= 40 ? 62 : title.length <= 65 ? 50 : 44
+  return title.length <= 25 ? 104 : title.length <= 50 ? 80 : 62
 }
 
 function layout(card: SocialCard, hasImage: boolean, avatarSrc: string): Node {
+  const textWidth = CARD_WIDTH - PADDING * 2 - (hasImage ? PICTURE.width + 40 : 0)
   return el(
     'div',
     {
@@ -96,51 +105,55 @@ function layout(card: SocialCard, hasImage: boolean, avatarSrc: string): Node {
       height: CARD_HEIGHT,
       display: 'flex',
       flexDirection: 'column',
-      padding: '56px 64px',
-      borderTop: '10px solid #90caf9',
-      // Over a photo, a gradient keeps the text readable; otherwise this is the brand background.
-      background: hasImage
-        ? 'linear-gradient(90deg, rgba(8, 12, 20, 0.92) 0%, rgba(8, 12, 20, 0.75) 60%, rgba(8, 12, 20, 0.45) 100%)'
-        : 'linear-gradient(135deg, #0f1b2d 0%, #121212 70%)',
-      color: '#ffffff',
-      fontFamily: 'Roboto',
+      padding: PADDING,
+      // Satori's default is content-box, which would push the bottom row off the card.
+      boxSizing: 'border-box',
+      color: INK,
+      fontFamily: 'Familjen Grotesk',
     },
     [
-      card.eyebrow
-        ? el('div', { fontSize: 26, fontWeight: 500, letterSpacing: 2, textTransform: 'uppercase', color: '#90caf9' }, truncate(card.eyebrow, 60))
-        : el('div', { height: 30 }),
-      el('div', { display: 'flex', flexDirection: 'column', justifyContent: 'center', flexGrow: 1 }, [
-        el('div', { fontFamily: 'Merriweather', fontWeight: 700, fontSize: titleSize(card.title), lineHeight: 1.2, maxWidth: 1000 }, truncate(card.title, 110)),
+      el('div', { display: 'flex', flexDirection: 'column', justifyContent: 'center', flexGrow: 1, width: textWidth }, [
+        card.eyebrow ? el('div', { marginBottom: 18, fontSize: 28, fontWeight: 700 }, truncate(card.eyebrow, 60)) : null,
+        el('div', { fontFamily: 'Anybody', fontWeight: 800, fontSize: titleSize(card.title, hasImage), lineHeight: 1.04, letterSpacing: '-0.01em' }, truncate(card.title, 110)),
         card.description
-          ? el('div', { marginTop: 20, fontSize: 28, lineHeight: 1.4, color: 'rgba(255, 255, 255, 0.82)', maxWidth: 900 }, truncate(card.description, 140))
+          ? el('div', { marginTop: 24, fontSize: 34, lineHeight: 1.35, maxWidth: 960 }, truncate(card.description, 140))
           : null,
       ].filter(Boolean)),
       el('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
         el('div', { display: 'flex', alignItems: 'center' }, [
           { type: 'img', props: { src: avatarSrc, width: 64, height: 64, style: { borderRadius: 32, marginRight: 18 } } },
-          el('div', { fontSize: 30, fontWeight: 500 }, 'Moriel Writes Tech'),
+          el('div', { fontSize: 32, fontWeight: 700 }, 'Moriel Writes Tech'),
         ]),
-        el('div', { fontSize: 26, color: 'rgba(255, 255, 255, 0.72)' }, 'blog.moriel.tech'),
+        el('div', { fontSize: 28 }, 'blog.moriel.tech'),
       ]),
     ],
   )
 }
 
-/** A local image's file, if Astro exposes it; remote or /public images fall back to the brand background. */
+/** A local image's file, if Astro exposes it; remote or /public images leave the card without a picture. */
 function imageFile(image: SocialCard['image']) {
   if (!image || typeof image === 'string') return undefined
   return (image as ImageMetadata & { fsPath?: string }).fsPath
 }
 
+const roundedMask = ({ width, height, radius }: typeof PICTURE) =>
+  Buffer.from(`<svg width="${width}" height="${height}"><rect width="100%" height="100%" rx="${radius}"/></svg>`)
+
 export async function renderCard(card: SocialCard) {
   const { fonts, avatar } = loadAssets()
   const file = imageFile(card.image)
   const svg = await satori(layout(card, Boolean(file), avatar) as never, { width: CARD_WIDTH, height: CARD_HEIGHT, fonts })
-  const base = file
-    ? sharp(file).resize(CARD_WIDTH, CARD_HEIGHT, { fit: 'cover' })
-    : sharp({ create: { width: CARD_WIDTH, height: CARD_HEIGHT, channels: 3, background: '#121212' } })
-  return base
-    .composite([{ input: Buffer.from(svg) }])
+  const picture = file && {
+    input: await sharp(file)
+      .resize(PICTURE.width, PICTURE.height, { fit: 'cover' })
+      .composite([{ input: roundedMask(PICTURE), blend: 'dest-in' }])
+      .png()
+      .toBuffer(),
+    left: CARD_WIDTH - PADDING - PICTURE.width,
+    top: PADDING + 20,
+  }
+  return sharp({ create: { width: CARD_WIDTH, height: CARD_HEIGHT, channels: 3, background: COVERS[card.color ?? 'lilac'] } })
+    .composite([...(picture ? [picture] : []), { input: Buffer.from(svg) }])
     .jpeg({ quality: 85, mozjpeg: true })
     .toBuffer()
 }

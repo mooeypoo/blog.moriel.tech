@@ -1,0 +1,112 @@
+/* On the body for a page's cover, and on anything else in a section's color. --text works on every
+   --cover in both themes (at least 10:1); --cover-edge is for borders on it (4:1). --cover-dot marks
+   a section in lists, always next to its name. */
+[data-cover='lilac'] {
+  --cover-dot: #a98ad6;
+  --cover: #43296b;
+  --cover-edge: #a98ad6;
+}
+
+[data-cover='pink'] {
+  --cover-dot: #ff5fa8;
+  --cover: #5c1547;
+  --cover-edge: #d98bbd;
+}
+
+[data-cover='blue'] {
+  --cover-dot: #38b6ea;
+  --cover: #0d4159;
+  --cover-edge: #6fb4d3;
+}
+
+html.light-theme [data-cover='lilac'] {
+  --cover: #d9c2f5;
+  --cover-edge: #5b3a86;
+}
+
+html.light-theme [data-cover='pink'] {
+  --cover: #ffb0d3;
+  --cover-edge: #7a2a5c;
+}
+
+html.light-theme [data-cover='blue'] {
+  --cover: #a6e0fb;
+  --cover-edge: #1d5a75;
+}
+
+.cover {
+  display: grid;
+  gap: 1rem 3.25rem;
+  align-items: center;
+  padding: 1.75rem 0 2.75rem;
+  color: var(--text);
+  /* The softer text color is too faint on a cover. */
+  --text-muted: var(--text);
+  /* Paints the color to the edges of the window without making the page scroll sideways. */
+  border-image: linear-gradient(var(--cover) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+.cover.has-image {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.cover-text > :last-child {
+  margin-bottom: 0;
+}
+
+.cover h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 3.9vw, 3.5rem);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.cover .cover-text .section-label {
+  margin-bottom: 0.9rem;
+}
+
+.cover p {
+  text-wrap: pretty;
+}
+
+.cover p a {
+  color: inherit;
+}
+
+.cover picture {
+  display: block;
+}
+
+.cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+/* The cover starts right under the site header. */
+main.page-content:has(.cover) {
+  padding-top: 0;
+}
+
+@media (max-width: 800px) {
+  .cover {
+    padding: 0.75rem 0 1.4rem;
+  }
+
+  .cover.has-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover h1 {
+    margin-bottom: 0.7rem;
+    font-size: 2.05rem;
+  }
+
+  /* A slimmer picture, so the article starts higher. */
+  .cover-image {
+    aspect-ratio: 9 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+}

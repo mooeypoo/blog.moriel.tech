@@ -183,6 +183,8 @@ const { slug, words } = Astro.props
       this.audio.preload = 'none'
       this.audio.src = new URL(entry.file, AUDIO_BASE_URL).href
       this.audio.addEventListener('timeupdate', () => {
+        // Stopping rewinds, which reports a new time too; following it would scroll to the title.
+        if (this.audio.paused && this.index === -1) return
         const index = this.indexAt(this.audio.currentTime)
         if (index !== this.index) {
           this.index = index
@@ -453,10 +455,14 @@ const { slug, words } = Astro.props
     if (speech) speech.rate = Number(rateSelect.value)
 
     for (const button of [playButton, pill]) button.addEventListener('click', () => (state === 'playing' ? pause() : play()))
-    // The bar disappears on stop, so focus returns to where listening started.
+    // The bar disappears on stop, so focus moves to the paragraph being read: the pill is at the
+    // top of the page, and focusing it would scroll the reader away from where they are.
     stopButton.addEventListener('click', () => {
+      const current = highlighted as HTMLElement | undefined
       stop()
-      pill.focus()
+      if (!current) return pill.focus({ preventScroll: true })
+      current.tabIndex = -1
+      current.focus({ preventScroll: true })
     })
     prevButton.addEventListener('click', () => jump(-1))
     nextButton.addEventListener('click', () => jump(1))
@@ -506,7 +512,7 @@ const { slug, words } = Astro.props
     gap: 0.5rem 0.75rem;
     width: min(640px, calc(100% - 2rem));
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--outline);
+    border: 1px solid var(--control);
     border-radius: 12px;
     background: var(--surface);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
@@ -527,8 +533,8 @@ const { slug, words } = Astro.props
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
     border-radius: 50%;
     background: var(--primary);
@@ -571,7 +577,7 @@ const { slug, words } = Astro.props
   }
 
   .listen-progress:focus-visible {
-    outline: 3px solid var(--primary);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -585,8 +591,8 @@ const { slug, words } = Astro.props
   .listen-status {
     min-height: 1.2em;
     margin: 0.25rem 0 0;
-    font-size: 0.8rem;
-    opacity: 0.7;
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   .listen-controls {
@@ -598,9 +604,9 @@ const { slug, words } = Astro.props
   .listen-icon-button {
     display: grid;
     place-items: center;
-    min-width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--outline);
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--control);
     border-radius: 50%;
     background: none;
     color: inherit;
@@ -615,14 +621,14 @@ const { slug, words } = Astro.props
 
   .listen-setting {
     display: flex;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 
   .listen-setting select {
     max-width: 9rem;
-    height: 2.25rem;
+    height: 2.75rem;
     padding: 0 0.4rem;
-    border: 1px solid var(--outline);
+    border: 1px solid var(--control);
     border-radius: 999px;
     background: var(--bg);
     color: inherit;
@@ -632,7 +638,7 @@ const { slug, words } = Astro.props
   .listen-play:focus-visible,
   .listen-icon-button:focus-visible,
   .listen-setting select:focus-visible {
-    outline: 3px solid var(--primary);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -653,9 +659,18 @@ const { slug, words } = Astro.props
       display: none;
     }
 
+    .listen-bar {
+      column-gap: 0.25rem;
+    }
+
     .listen-controls {
       flex: 1;
+      gap: 0.25rem;
       justify-content: space-between;
+    }
+
+    .listen-setting select {
+      padding: 0 0.15rem;
     }
   }
 </style>
