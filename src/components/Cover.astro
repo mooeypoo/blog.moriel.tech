@@ -17,19 +17,26 @@ const widths = typeof image === 'object'
 
 <header class:list={['cover', className, { 'has-image': Boolean(image) }]}>
   <div class="cover-text"><slot /></div>
-  {typeof image === 'object' ? (
-    <Picture
-      class="cover-image"
-      src={image}
-      alt=""
-      formats={['avif']}
-      fallbackFormat="webp"
-      widths={[...new Set(widths)]}
-      sizes="(min-width: 801px) 460px, calc(100vw - 2rem)"
-      loading="eager"
-      fetchpriority="high"
-    />
+  {image ? (
+    <div class="cover-media">
+      {typeof image === 'object' ? (
+        <Picture
+          class="cover-image"
+          src={image}
+          alt=""
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[...new Set(widths)]}
+          sizes="(min-width: 801px) 460px, calc(100vw - 2rem)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      ) : (
+        <img class="cover-image" src={normalizeImageUrl(image)} alt="" fetchpriority="high" />
+      )}
+      <slot name="under-image" />
+    </div>
   ) : (
-    image && <img class="cover-image" src={normalizeImageUrl(image)} alt="" fetchpriority="high" />
+    <slot name="under-image" />
   )}
 </header>

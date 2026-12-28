@@ -77,11 +77,55 @@ html.light-theme [data-cover='blue'] {
   display: block;
 }
 
+/* Holds the picture and anything attached under it (the post's video links). */
+.cover-media {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
 .cover-image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 22px;
+}
+
+/* What acts on this page (Listen, In this post) is plain text with an icon, so it doesn't look like
+   the links that leave it. */
+.cover-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.cover-tool[hidden] {
+  display: none;
+}
+
+.cover-tool:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.cover-tool:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cover-tool svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 /* The cover starts right under the site header. */
@@ -107,6 +151,9 @@ main.page-content:has(.cover) {
   .cover-image {
     aspect-ratio: 9 / 4;
     object-fit: cover;
+  }
+
+  .cover-media {
     border-radius: 16px;
   }
 }

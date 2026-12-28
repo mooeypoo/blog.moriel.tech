@@ -251,8 +251,8 @@ const { slug, words } = Astro.props
 
   function setUp() {
     const bar = document.querySelector<HTMLElement>('[data-listen]')
-    const pill = document.querySelector<HTMLButtonElement>('[data-listen-pill]')
-    if (!bar || !pill) return
+    const startButton = document.querySelector<HTMLButtonElement>('[data-listen-button]')
+    if (!bar || !startButton) return
     const blocks = getSpokenBlocks(document)
     if (blocks.length === 0) return
 
@@ -264,7 +264,7 @@ const { slug, words } = Astro.props
     const rateSelect = query<HTMLSelectElement>('[data-listen-rate]')
     const voiceSelect = query<HTMLSelectElement>('[data-listen-voice]')
     const voiceSetting = query<HTMLElement>('.listen-voice')
-    const pillLabel = query<HTMLElement>('[data-listen-pill-label]')
+    const buttonLabel = query<HTMLElement>('[data-listen-button-label]')
     const progress = query<HTMLElement>('[data-listen-progress]')
     const fill = query<HTMLElement>('[data-listen-fill]')
     const status = query<HTMLElement>('[data-listen-status]')
@@ -305,10 +305,10 @@ const { slug, words } = Astro.props
       const action = state === 'playing' ? 'Pause' : 'Resume'
       bar.hidden = !active
       document.body.classList.toggle('is-listening', active)
-      for (const button of [playButton, pill]) button.classList.toggle('is-playing', state === 'playing')
-      pill.classList.toggle('is-active', active)
+      for (const button of [playButton, startButton]) button.classList.toggle('is-playing', state === 'playing')
+      startButton.classList.toggle('is-active', active)
       playButton.setAttribute('aria-label', action)
-      pillLabel.textContent = active ? action : 'Listen'
+      buttonLabel.textContent = active ? action : 'Listen'
       voiceSetting.hidden = source !== speech || voiceSelect.options.length < 2
 
       if (source === audio) {
@@ -395,7 +395,7 @@ const { slug, words } = Astro.props
       audio.rate = Number(rateSelect.value)
       source = audio
       setUpMediaSession()
-      pill.hidden = false
+      startButton.hidden = false
       render()
     }
 
@@ -446,7 +446,7 @@ const { slug, words } = Astro.props
         ...voices.map((voice) => new Option(voice.name, voice.voiceURI, false, voice.voiceURI === saved)),
       )
       speech.voice = voices.find((voice) => voice.voiceURI === voiceSelect.value) ?? voices[0]
-      pill.hidden = false
+      startButton.hidden = false
       render()
     }
 
@@ -454,13 +454,13 @@ const { slug, words } = Astro.props
     if (savedRate && [...rateSelect.options].some((option) => option.value === savedRate)) rateSelect.value = savedRate
     if (speech) speech.rate = Number(rateSelect.value)
 
-    for (const button of [playButton, pill]) button.addEventListener('click', () => (state === 'playing' ? pause() : play()))
-    // The bar disappears on stop, so focus moves to the paragraph being read: the pill is at the
+    for (const button of [playButton, startButton]) button.addEventListener('click', () => (state === 'playing' ? pause() : play()))
+    // The bar disappears on stop, so focus moves to the paragraph being read: the Listen button is at the
     // top of the page, and focusing it would scroll the reader away from where they are.
     stopButton.addEventListener('click', () => {
       const current = highlighted as HTMLElement | undefined
       stop()
-      if (!current) return pill.focus({ preventScroll: true })
+      if (!current) return startButton.focus({ preventScroll: true })
       current.tabIndex = -1
       current.focus({ preventScroll: true })
     })

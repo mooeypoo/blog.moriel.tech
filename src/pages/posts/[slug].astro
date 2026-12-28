@@ -107,17 +107,18 @@ const jsonLd = generateBlogPostingSchema({
         <p class="post-date">{formatPostDate(post.data.date)} · {getReadingMinutes(post)} min read</p>
         {post.data.listen && <ListenButton words={getWordCount(post)} />}
         {showHeadings && <PostHeadings headings={mainHeadings} variant="button" />}
-        {video && (
-          <>
-            <a href={getVideoWatchUrl(video)} target="_blank" rel="noopener noreferrer" class="post-video-link external-link">
-              Watch on YouTube<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href={`${YOUTUBE_CHANNEL_URL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" class="post-video-link external-link">
-              Subscribe<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </>
-        )}
       </div>
+      {video && (
+        <div slot="under-image" class="post-video-links">
+          <a href={getVideoWatchUrl(video)} target="_blank" rel="noopener noreferrer" class="external-link">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 0h16a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6zm5 5.5v9l8-4.5z" /></svg>
+            Watch on YouTube<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={`${YOUTUBE_CHANNEL_URL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" class="external-link">
+            Subscribe<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      )}
     </Cover>
 
     {post.data.listen && <ListenPlayer slug={getPostSlug(post)} words={getWordCount(post)} />}
@@ -195,11 +196,11 @@ const jsonLd = generateBlogPostingSchema({
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.75rem;
+    gap: 0 1.5rem;
   }
 
   .post-date {
-    margin: 0 0.5rem 0 0;
+    margin: 0;
   }
 
   .post-description {
@@ -209,21 +210,48 @@ const jsonLd = generateBlogPostingSchema({
     line-height: 1.45;
   }
 
-  .post-video-link {
+  /* Attached under the picture: the links that leave for YouTube, apart from the page's own tools. */
+  .post-video-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+    padding: 0.25rem 0.9rem;
+    background: color-mix(in srgb, var(--cover-edge) 28%, var(--cover));
+  }
+
+  .post-video-links a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 1rem;
-    border: 2px solid var(--cover-edge);
-    border-radius: 999px;
     color: inherit;
     font-weight: 700;
     text-decoration: none;
   }
 
-  .post-video-link:hover {
-    background: color-mix(in srgb, var(--cover-edge) 25%, transparent);
+  .post-video-links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
     opacity: 1;
+  }
+
+  /* The rounded corners clip anything outside the strip. */
+  .post-video-links a:focus-visible {
+    outline-offset: 0;
+  }
+
+  .post-video-links svg {
+    flex: none;
+    width: 1.45rem;
+    height: 1.05rem;
+    margin-right: 0.5rem;
+  }
+
+  /* A post without a picture. */
+  .cover > .post-video-links {
+    justify-self: start;
+    border-radius: 16px;
   }
 
   .post-content {
@@ -339,6 +367,13 @@ const jsonLd = generateBlogPostingSchema({
 
     .post-content {
       margin-top: 0;
+    }
+  }
+
+  /* While "In this post" is on the cover, the date gets its own line, so the tools stay together. */
+  @media (max-width: 1179px) {
+    .post-date {
+      flex-basis: 100%;
     }
   }
 
