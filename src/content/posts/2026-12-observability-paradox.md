@@ -1,6 +1,6 @@
 ---
 title: "The Observability Paradox: Watching Your Code Changes It"
-date: 2026-12-30
+date: 2026-12-29
 tags:
   - Architecture
   - Localization
