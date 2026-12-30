@@ -25,17 +25,17 @@ There's another way to say the same concern, and it doesn't stop anyone. It's a 
 
 Here's the uncomfortable part. The team needs to ship. That doesn't go away because someone raised a concern. The destination exists whether or not everyone has agreed on the route, and in practice, the team will find a way to get there.
 
-The only open question is whether the engineer who knows where the ground is soft gets to help figure out how. Otherwise, the team eventually stops asking and finds someone who will help them move.
+The only open question is whether the engineer who knows where the ground is soft gets to help figure out how. If not, the team eventually stops asking and finds someone who will help them move.
 
 I wish that weren't true, but it is. The engineer who keeps closing doors doesn't stop the journey. They just stop being invited to plan it.
 
-And that's the worst outcome for everyone, including the risk itself. The concern doesn't disappear when the person who raised it stops being invited. It just stops being said.
+And that's the worst outcome for everyone, including the risk itself. The concern doesn't disappear when that person leaves the room. It just stops being said.
 
 ## Some blocking is anxiety with nowhere to go
 
 Not all blocking is stubbornness. A lot of it is anxiety: a vague sense that something could go wrong, a reluctance to ship anything less than perfect, a habit of raising concerns without being able to say what would resolve them.
 
-In [Think in Delivery](/posts/think-in-delivery), I argued that the attitude behind good delivery isn't anxiety, and that anxious speed produces worse work. Anxious caution has the same problem: it produces vague warnings, and vague warnings produce stalls, because nobody can act on a feeling.
+In [The Old Habit That Makes Great Engineers, Even in the AI Age](/posts/think-in-delivery), I argued that the attitude behind good delivery isn't anxiety, and that anxious speed produces worse work. Anxious caution has the same problem: it produces vague warnings, and vague warnings produce stalls, because nobody can act on a feeling.
 
 The fix isn't to worry less. It's to make the worry specific.
 
