@@ -127,7 +127,10 @@ Now imagine the naive way to save an edit:
 ```js
 // Whoever saves last wins.
 async function savePage(pageId, newText) {
-  await db.query('UPDATE page SET text = ? WHERE id = ?', [newText, pageId]);
+  await db.query(
+    'UPDATE page SET text = ? WHERE id = ?',
+    [newText, pageId]
+  );
 }
 ```
 
@@ -140,32 +143,46 @@ You can't fix this by "looking harder," and you also can't fix it by preventing 
 So MediaWiki, the software that runs Wikipedia, doesn't try to stop the race. It [decides how the race is allowed to end](https://en.wikipedia.org/wiki/Help:Edit_conflict). Here's what that looks like, simplified from MediaWiki's actual save path (the real code is PHP, and also handles things like section edits, new talk-page threads, and "conflicts" with your own previous save):
 
 ```js
-// Simplified from MediaWiki's PageEdit.php and PageUpdater.php.
-// baseRevId: the revision the editor started from, sent back with the save.
+// Simplified from MediaWiki's PageEdit.php
+// and PageUpdater.php.
+// baseRevId: the revision the editor started from,
+// sent back with the save.
 async function savePage(page, myText, baseRevId) {
   let parentRevId = page.latestRevId;
 
-  // 1. Did someone land first? Then merge instead of overwriting.
+  // 1. Did someone land first?
+  //    Then merge instead of overwriting.
   if (baseRevId !== parentRevId) {
     const base = await getText(baseRevId);
     const current = await getText(parentRevId);
-    myText = threeWayMerge(base, myText, current); // diff3 under the hood
+    // diff3 under the hood:
+    myText = threeWayMerge(base, myText, current);
     if (myText === null) {
-      return showEditConflict(); // overlapping changes: a human decides
+      // overlapping changes: a human decides
+      return showEditConflict();
     }
   }
 
   // 2. Land, but only if nobody slipped in since step 1.
   await db.transaction(async (tx) => {
     const latestNow = await tx.queryValue(
-      'SELECT page_latest FROM page WHERE page_id = ? FOR UPDATE', // locks the row
+       // locks the row:
+      'SELECT page_latest FROM page WHERE page_id = ? FOR UPDATE',
       [page.id]
     );
     if (latestNow !== parentRevId) {
-      throw new EditConflict(); // a "late" conflict, shown as an edit conflict too
+      // a "late" conflict, shown as an edit conflict too:
+      throw new EditConflict();
     }
-    const newRevId = await tx.insertRevision(page.id, myText, parentRevId);
-    await tx.query('UPDATE page SET page_latest = ? WHERE page_id = ?', [newRevId, page.id]);
+    const newRevId = await tx.insertRevision(
+      page.id,
+      myText,
+      parentRevId
+    );
+    await tx.query(
+      'UPDATE page SET page_latest = ? WHERE page_id = ?',
+      [newRevId, page.id]
+    );
   });
 }
 ```
