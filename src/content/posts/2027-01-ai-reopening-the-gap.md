@@ -93,6 +93,8 @@ And how would you know? Are you regularly asking your coding agent to solve the 
 
 I’m certainly not.
 
+For Amharic, translating might well get me a better answer today. In that last study, it helped most with languages that models have had less training data for.
+
 But if my team speaks Amharic, my customers speak Amharic, and the product we’re building is in Amharic, why would English be a dependency at all?
 
 https://www.youtube.com/watch?v=DwxRI6Pd0mY
