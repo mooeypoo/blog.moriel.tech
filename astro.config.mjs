@@ -5,6 +5,7 @@ import vue from '@astrojs/vue'
 import { satteri } from '@astrojs/markdown-satteri'
 import { parseYouTubeId, renderVideoEmbed } from './src/lib/youtube.mjs'
 import { themeInitHash } from './src/lib/theme-init.mjs'
+import { renderTokenComparison } from './src/lib/token-comparison.mjs'
 
 const SITE = 'https://blog.moriel.tech'
 
@@ -59,6 +60,18 @@ const embedStandaloneVideos = {
 
       const id = parseYouTubeId(href)
       if (id) ctx.replaceNode(node, { type: 'raw', value: renderVideoEmbed(id) })
+    },
+  },
+}
+
+// <token-comparison> holds a description written in the post; this adds the table after it.
+/** @type {import('satteri').HastPluginEntry} */
+const fillTokenComparison = {
+  name: 'fill-token-comparison',
+  element: {
+    filter: ['token-comparison'],
+    visit(node, ctx) {
+      ctx.appendChild(node, { type: 'raw', value: renderTokenComparison() })
     },
   },
 }
@@ -162,7 +175,7 @@ export default defineConfig({
     processor: satteri({
       // Parse raw HTML in posts into elements so plugins (like the link rule) see it too.
       features: { rawHtml: true },
-      hastPlugins: [embedStandaloneVideos, openExternalLinksInNewTab, sizePostImagesToColumn],
+      hastPlugins: [embedStandaloneVideos, openExternalLinksInNewTab, sizePostImagesToColumn, fillTokenComparison],
     }),
   },
   integrations: [sitemap(), vue()],
