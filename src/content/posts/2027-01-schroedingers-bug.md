@@ -1,6 +1,6 @@
 ---
 title: "Schrödinger's Bug: When the Answer Isn't Decided Yet"
-date: 2027-01-01
+date: 2026-12-31
 tags:
   - Architecture
   - Debugging
