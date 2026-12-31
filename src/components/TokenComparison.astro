@@ -1,0 +1,135 @@
+---
+// Behavior and styles for <token-comparison> in a post. Its HTML comes from the Markdown plugin
+// (lib/token-comparison.mjs); the post page renders this only for posts that use it.
+---
+
+<script>
+  class TokenComparison extends HTMLElement {
+    connectedCallback() {
+      const select = this.querySelector('select')
+      const button = this.querySelector('button')
+      const tokenizer = this.querySelector('.token-tokenizer')
+      if (!select || !button || !tokenizer) return
+
+      select.addEventListener('change', () => {
+        for (const body of this.querySelectorAll('tbody')) body.hidden = body.dataset.tokenizer !== select.value
+        tokenizer.textContent = `(${select.value})`
+      })
+
+      const showAllLabel = button.textContent
+      button.addEventListener('click', () => {
+        const showAll = button.getAttribute('aria-expanded') !== 'true'
+        button.setAttribute('aria-expanded', String(showAll))
+        button.textContent = showAll ? 'Show fewer languages' : showAllLabel
+        for (const row of this.querySelectorAll<HTMLElement>('[data-extra]')) row.hidden = !showAll
+      })
+    }
+  }
+
+  customElements.define('token-comparison', TokenComparison)
+</script>
+
+<style is:global>
+  token-comparison {
+    display: block;
+    margin: 0 0 2rem;
+  }
+
+  .token-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+  }
+
+  /* The controls need JavaScript; the table doesn't. */
+  @media (scripting: none) {
+    .token-controls {
+      display: none;
+    }
+  }
+
+  .token-controls label {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .token-controls select,
+  .token-controls button {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--control);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .token-controls select:hover,
+  .token-controls button:hover {
+    border-color: var(--primary);
+  }
+
+  token-comparison table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+
+  token-comparison caption {
+    padding-bottom: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .token-tokenizer {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  token-comparison :is(th, td) {
+    padding: 0.45rem 0 0.45rem 0.9rem;
+    border-top: 1px solid var(--divider);
+    text-align: right;
+  }
+
+  token-comparison th {
+    color: var(--text);
+  }
+
+  token-comparison th:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  /* The ratio takes the room the other columns leave. */
+  token-comparison thead th:nth-child(2) {
+    width: 100%;
+  }
+
+  .token-ratio {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .token-bar {
+    flex: 1;
+  }
+
+  .token-bar span {
+    display: block;
+    height: 0.8rem;
+    border-radius: 3px;
+    background: var(--primary);
+  }
+</style>

@@ -48,6 +48,7 @@ listen: true
 
 - **Embed a video in place:** paste the YouTube URL on its own line. Inline `[text](url)` links stay links.
 - **Links:** links within the blog open in the same tab; external links open a new tab with an icon. Raw HTML `<a>` tags follow the same rule.
+- **Token comparison table:** put a short description between `<token-comparison>` and `</token-comparison>`, each tag on its own line with a blank line inside it. The build adds the interactive table after the description. Listen reads the description and skips the table, so say there what the table shows. The numbers are in `src/data/token-counts.json`.
 
 ## Sections (`src/content/sections/*.md`)
 

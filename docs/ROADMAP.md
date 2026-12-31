@@ -34,6 +34,7 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D22 | Article text is 1.25rem (1.15rem on phones; Familjen Grotesk is drawn small) in a column of 65 to 70 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
 | D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
 | D24 | On a post's cover, buttons look like what they do. What acts on the page (Listen, In this post) is plain text with an icon, by the date. The links to YouTube (Watch on YouTube, Subscribe) are a pair in a strip under the picture. | As four matching pills they were hard to tell apart, most of all on phones. |
+| D25 | Interactive pieces in posts are custom elements in plain Markdown: the author writes a description inside the tag, a Markdown plugin adds the HTML at build time, and a small script makes it interactive. No MDX until several posts need components. | No new dependency, and it works like the video embeds. The description is ordinary text, so screen readers, Listen, and readers without JavaScript all get the main point. |
 
 ## Open questions
 
@@ -313,6 +314,13 @@ The last step of the redesign (D23).
 - [x] Tested in headless Chrome with the production build: 320px to 1280px wide, light and dark, the open list, Listen playing, keyboard focus.
 - [ ] Preview: a post with a video and one without, on a phone and on desktop.
 - [ ] Moriel, later: decide whether Listen needs more emphasis, or whether Listen and In this post should move closer to the article.
+
+### PR 27: Token comparison table
+
+- [x] `<token-comparison>` in a post becomes a table of token counts in 25 languages, with a choice of tokenizer (D25). Its script loads only on posts that use it.
+- [x] The description is a paragraph in the post, so Listen reads it; the table is skipped. No other post's audio changes.
+- [ ] Preview: the table on a phone and on desktop, in both themes and with a screen reader.
+- [ ] Later, if readers ask for it: a language picker.
 
 ### Later (not yet split into PRs)
 

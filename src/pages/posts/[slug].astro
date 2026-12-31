@@ -7,6 +7,7 @@ import PostHeadings from '../../components/PostHeadings.astro'
 import ListenButton from '../../components/ListenButton.astro'
 import ListenPlayer from '../../components/ListenPlayer.astro'
 import SectionLabel from '../../components/SectionLabel.astro'
+import TokenComparison from '../../components/TokenComparison.astro'
 import { formatPostDate, getPostPath, getPostSlug, getPostSocialImage, getReadingMinutes, getWordCount } from '../../lib/content'
 import { getItemLabel, getPostSectionContext, getSectionPath } from '../../lib/sections'
 import { generateBlogPostingSchema, SITE_URL } from '../../lib/seo'
@@ -129,6 +130,7 @@ const jsonLd = generateBlogPostingSchema({
         <div class="post-content blog-prose">
           {showTopVideo && <Fragment set:html={renderVideoEmbed(video!, { title: videoTitle })} />}
           <Content />
+          {post.body?.includes('<token-comparison>') && <TokenComparison />}
         </div>
 
         <div class="post-after">

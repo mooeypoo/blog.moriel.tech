@@ -1,0 +1,152 @@
+[
+  {
+    "language": "English",
+    "code": "eng_Latn",
+    "o200k_base": 26873,
+    "cl100k_base": 27182
+  },
+  {
+    "language": "Spanish",
+    "code": "spa_Latn",
+    "o200k_base": 35415,
+    "cl100k_base": 41974
+  },
+  {
+    "language": "Hindi",
+    "code": "hin_Deva",
+    "o200k_base": 42292,
+    "cl100k_base": 129364
+  },
+  {
+    "language": "Polish",
+    "code": "pol_Latn",
+    "o200k_base": 44032,
+    "cl100k_base": 52026
+  },
+  {
+    "language": "Amharic",
+    "code": "amh_Ethi",
+    "o200k_base": 155290,
+    "cl100k_base": 206404
+  },
+  {
+    "language": "Hebrew",
+    "code": "heb_Hebr",
+    "o200k_base": 39861,
+    "cl100k_base": 99031
+  },
+  {
+    "language": "Arabic",
+    "code": "arb_Arab",
+    "o200k_base": 37117,
+    "cl100k_base": 82288
+  },
+  {
+    "language": "Portuguese",
+    "code": "por_Latn",
+    "o200k_base": 32922,
+    "cl100k_base": 40179
+  },
+  {
+    "language": "French",
+    "code": "fra_Latn",
+    "o200k_base": 36808,
+    "cl100k_base": 43710
+  },
+  {
+    "language": "German",
+    "code": "deu_Latn",
+    "o200k_base": 35224,
+    "cl100k_base": 43103
+  },
+  {
+    "language": "Ukrainian",
+    "code": "ukr_Cyrl",
+    "o200k_base": 47004,
+    "cl100k_base": 80652
+  },
+  {
+    "language": "Korean",
+    "code": "kor_Hang",
+    "o200k_base": 39566,
+    "cl100k_base": 64338
+  },
+  {
+    "language": "Chinese",
+    "code": "zho_Hans",
+    "o200k_base": 33555,
+    "cl100k_base": 50811
+  },
+  {
+    "language": "Japanese",
+    "code": "jpn_Jpan",
+    "o200k_base": 44559,
+    "cl100k_base": 61583
+  },
+  {
+    "language": "Greek",
+    "code": "ell_Grek",
+    "o200k_base": 57519,
+    "cl100k_base": 139449
+  },
+  {
+    "language": "Punjabi",
+    "code": "pan_Guru",
+    "o200k_base": 70345,
+    "cl100k_base": 213407
+  },
+  {
+    "language": "Bengali",
+    "code": "ben_Beng",
+    "o200k_base": 45592,
+    "cl100k_base": 157626
+  },
+  {
+    "language": "Tamil",
+    "code": "tam_Taml",
+    "o200k_base": 53199,
+    "cl100k_base": 207772
+  },
+  {
+    "language": "Malayalam",
+    "code": "mal_Mlym",
+    "o200k_base": 52584,
+    "cl100k_base": 242932
+  },
+  {
+    "language": "Swahili",
+    "code": "swh_Latn",
+    "o200k_base": 39924,
+    "cl100k_base": 53119
+  },
+  {
+    "language": "Russian",
+    "code": "rus_Cyrl",
+    "o200k_base": 38188,
+    "cl100k_base": 66928
+  },
+  {
+    "language": "Turkish",
+    "code": "tur_Latn",
+    "o200k_base": 38458,
+    "cl100k_base": 52222
+  },
+  {
+    "language": "Vietnamese",
+    "code": "vie_Latn",
+    "o200k_base": 40030,
+    "cl100k_base": 66427
+  },
+  {
+    "language": "Indonesian",
+    "code": "ind_Latn",
+    "o200k_base": 33570,
+    "cl100k_base": 42162
+  },
+  {
+    "language": "Urdu",
+    "code": "urd_Arab",
+    "o200k_base": 44413,
+    "cl100k_base": 117958
+  }
+]
