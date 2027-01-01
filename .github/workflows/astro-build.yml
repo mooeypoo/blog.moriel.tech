@@ -29,6 +29,10 @@ jobs:
         run: npm ci
       - name: Build Astro site
         run: npm run build
+      - name: Test privacy and visitor statistics
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
       # Heads-up in the check summary: which posts' audio the Listen audio workflow will
       # generate after merge (docs/AUDIO.md). Plans only; nothing is generated here.
       - name: Plan Listen audio

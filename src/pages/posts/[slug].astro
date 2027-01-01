@@ -186,6 +186,7 @@ const jsonLd = generateBlogPostingSchema({
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
     iframe.allowFullscreen = true
     iframe.referrerPolicy = 'strict-origin-when-cross-origin'
+    facade.parentElement?.querySelector('.video-notice')?.remove()
     facade.replaceWith(iframe)
   })
 </script>
@@ -527,6 +528,13 @@ const jsonLd = generateBlogPostingSchema({
     border-radius: 8px;
     overflow: hidden;
     background: #000;
+  }
+
+  .blog-prose .video-notice {
+    display: block;
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    font-size: 1rem;
   }
 
   /* Undo the framed style post images get. */
