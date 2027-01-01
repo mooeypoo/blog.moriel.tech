@@ -34,6 +34,7 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D22 | Article text is 1.25rem (1.15rem on phones; Familjen Grotesk is drawn small) in a column of 65 to 70 characters. Pictures and videos stay within that column. | At 16px the text ran to about 105 characters a line on desktop; WCAG 1.4.8 (AAA) recommends at most 80. |
 | D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
 | D24 | On a post's cover, buttons look like what they do. What acts on the page (Listen, In this post) is plain text with an icon, by the date. The links to YouTube (Watch on YouTube, Subscribe) are a pair in a strip under the picture. | As four matching pills they were hard to tell apart, most of all on phones. |
+| D25 | Visits are counted without cookies, in one of three modes set in Netlify: today's script, one property shared with moriel.tech, or off. Today's script stays until Moriel switches. | moriel.tech and the blog are one presence: the question is whether readers find the talks and the invitation to speak. See [analytics.md](analytics.md). |
 
 ## Open questions
 
@@ -313,6 +314,18 @@ The last step of the redesign (D23).
 - [x] Tested in headless Chrome with the production build: 320px to 1280px wide, light and dark, the open list, Listen playing, keyboard focus.
 - [ ] Preview: a post with a video and one without, on a phone and on desktop.
 - [ ] Moriel, later: decide whether Listen needs more emphasis, or whether Listen and In this post should move closer to the article.
+
+### PR 27: Privacy page, and counting visits together with moriel.tech
+
+- [x] `/privacy`, linked in the footer. It describes how this build counts visits.
+- [x] A note under each video: pressing play connects to YouTube.
+- [x] Shared counting with moriel.tech, off until `COUNT_VISITS` is `shared` in Netlify (D25). Merging changes nothing about today's statistics.
+- [x] The first browser tests (`npm test`, also in CI): cookies, privacy and statistics in all three modes.
+- [x] `npm run build` renders all posts again each time. Astro kept old HTML when only a Markdown plugin changed.
+- [x] The spoken text didn't change, so no audio is generated again (`npm run audio -- --plan`).
+- [ ] Preview: the Privacy page and a post with a video, on a phone and on desktop, in both themes.
+- [ ] Moriel: read the Privacy page.
+- [ ] Moriel, after upgrading Plausible: [switch to shared](plausible-setup.md).
 
 ### Later (not yet split into PRs)
 
