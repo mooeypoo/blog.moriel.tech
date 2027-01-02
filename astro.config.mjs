@@ -122,7 +122,7 @@ export default defineConfig({
   // Downloaded at build time and served from this site: no third-party requests, and fallback
   // metrics keep text from shifting while fonts load. Astro generates them from the first file
   // of a family, here the one with only accented letters, so its widths are far off (59% instead
-  // of 104% for Anybody). The two proportional families use the ones in BaseLayout.astro.
+  // of 104% for Anybody). The proportional families use the ones in BaseLayout.astro.
   fonts: [
     {
       provider: fontProviders.google(),
@@ -146,6 +146,17 @@ export default defineConfig({
       styles: ['normal', 'italic'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['FamiljenFallback', 'sans-serif'],
+      optimizedFallbacks: false,
+    },
+    {
+      // For the text of posts only (ROADMAP D27).
+      provider: fontProviders.google(),
+      name: 'Source Sans 3',
+      cssVariable: '--font-reading',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['SourceSansFallback', 'sans-serif'],
       optimizedFallbacks: false,
     },
     {

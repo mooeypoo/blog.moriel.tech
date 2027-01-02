@@ -134,6 +134,26 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     line-gap-override: 0%;
   }
 
+  @font-face {
+    font-family: SourceSansFallback;
+    font-weight: 400;
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 93.5%;
+    ascent-override: 109.5%;
+    descent-override: 42.8%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: SourceSansFallback;
+    font-weight: 700;
+    src: local('Arial Bold'), local('Liberation Sans Bold');
+    size-adjust: 91.7%;
+    ascent-override: 111.7%;
+    descent-override: 43.6%;
+    line-gap-override: 0%;
+  }
+
   :root {
     color-scheme: dark;
     --bg: #1c0a20;
