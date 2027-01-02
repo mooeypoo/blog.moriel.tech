@@ -85,7 +85,7 @@ test('scrolling to the end right away isn\'t reading', async ({ page }) => {
   await expect.poll(() => of('Article Engaged').length).toBe(1)
 })
 
-test('YouTube loads only after pressing play, from the privacy-enhanced address', async ({ page }) => {
+test('YouTube loads only after pressing play, and leaving for YouTube is counted apart', async ({ page, context }) => {
   const { elsewhere, of, open } = await visit(page, 'shared')
   await open(POST)
   const youtube = () => elsewhere.filter((url) => /youtu|ytimg|google/.test(url))
@@ -95,7 +95,17 @@ test('YouTube loads only after pressing play, from the privacy-enhanced address'
   await page.locator('.video-facade').click()
   await expect.poll(youtube).toEqual([expect.stringMatching(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/)])
   await expect(page.locator('.video-embed iframe')).toHaveAttribute('title', /.+/)
-  expect(of('Recording Started').map(({ p }) => p)).toEqual([{ kind: 'video' }])
+  expect(of('Video Started').map(({ p }) => p)).toEqual([{ place: 'post' }])
+  expect(of('YouTube Link Clicked')).toEqual([])
+  await page.reload()
+  const facade = page.locator('.video-facade')
+  const footer = page.locator('.site-footer').getByRole('link', { name: 'YouTube' })
+  for (const link of [facade, footer]) {
+    const [tab] = await Promise.all([context.waitForEvent('page'), link.click({ modifiers: ['ControlOrMeta'] })])
+    await tab.close()
+  }
+  await expect.poll(() => of('YouTube Link Clicked').map(({ p }) => p)).toEqual([{ kind: 'video', place: 'page' }, { kind: 'channel', place: 'footer' }])
+  expect(of('Video Started')).toHaveLength(1)
 })
 
 test('the blog works the same when Plausible is blocked', async ({ page }) => {

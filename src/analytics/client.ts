@@ -35,14 +35,15 @@ export function startCounting(path: string, kind: PageKind) {
 
   function onClick(event: MouseEvent) {
     if (event.button > 1 || !(event.target instanceof Element)) return
-    const recording = event.target.closest('[data-listen-button], .video-facade')
-    if (recording) {
-      if (!done.has('Recording Started')) count('Recording Started', { kind: recording.matches('.video-facade') ? 'video' : 'listen' })
+    if (event.target.closest('[data-listen-button]')) {
+      if (!done.has('Recording Started')) count('Recording Started')
       done.add('Recording Started')
       return
     }
     const link = event.target.closest('a')
     if (!link) return
+    // The same rule as the post page: a plain click plays the video here, and any other click opens YouTube.
+    if (link.matches('.video-facade') && event.type === 'click' && !event.metaKey && !event.ctrlKey && !event.shiftKey) return count('Video Started', { place: 'post' })
     const place = link.closest('.site-footer') ? 'footer' : link.closest('.site-header') ? 'menu' : link.closest('.section-nav') ? 'series' : 'text'
     const meaning = meaningOf(new URL(link.href), { path, kind }, place)
     if (meaning) count(...meaning)

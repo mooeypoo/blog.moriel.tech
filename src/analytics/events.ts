@@ -10,7 +10,9 @@ export const EVENTS = {
   'Article Engaged': {},
   'Related Article Clicked': { place: ['series', 'text'] },
   'Portfolio Link Clicked': { to: ['home', 'contact', 'speaking', 'talks', 'projects', 'other'], place: ['menu', 'footer', 'page'] },
-  'Recording Started': { kind: ['listen', 'video'] },
+  'Recording Started': {},
+  'Video Started': { place: ['post'] },
+  'YouTube Link Clicked': { kind: ['video', 'channel'], place: ['menu', 'footer', 'page'] },
 } as const satisfies Record<string, Record<string, readonly string[]>>
 
 export type EventName = keyof typeof EVENTS
@@ -51,8 +53,16 @@ export function pageKind(path: string): PageKind {
   return path.startsWith('/tags/') ? 'tag' : 'section'
 }
 
+/** Whether a link leads to YouTube, and to what. A playlist counts as the channel. moriel.tech has the same function. */
+export function youtubeKind(link: URL) {
+  if (!/^((www|m)\.)?(youtube\.com|youtu\.be)$/.test(link.hostname)) return
+  return link.hostname === 'youtu.be' || /^\/(watch$|live\/|shorts\/)/.test(link.pathname) ? 'video' : 'channel'
+}
+
 /** What a click on a link means, or nothing. */
 export function meaningOf(link: URL, from: { path: string; kind: PageKind }, place: 'menu' | 'footer' | 'series' | 'text'): [EventName, Details] | undefined {
+  const youtube = youtubeKind(link)
+  if (youtube) return ['YouTube Link Clicked', { kind: youtube, place: place === 'menu' || place === 'footer' ? place : 'page' }]
   if (link.hostname === 'moriel.tech') {
     const top = link.pathname.split('/')[1]
     const to = top === '' ? 'home' : ['contact', 'speaking', 'talks', 'projects'].includes(top) ? top : 'other'
