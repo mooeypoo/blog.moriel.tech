@@ -26,7 +26,9 @@ One message for each page that opens, messages about how long it stayed open and
 | `Article Engaged` | Had a post on screen for 30 seconds, and got to its middle. Once per visit to a post | |
 | `Related Article Clicked` | Went from a post to another one | `place`: series (previous and next), text |
 | `Portfolio Link Clicked` | Followed a link to moriel.tech | `to`: home, contact, speaking, talks, projects, other. `place`: menu, footer, page |
-| `Recording Started` | Pressed Listen, or play on a video. Once per post | `kind`: listen, video |
+| `Recording Started` | Pressed Listen. Once per post | |
+| `Video Started` | Pressed play on a video, and it opened in the post | `place`: post |
+| `YouTube Link Clicked` | Followed a link to YouTube | `kind`: video, channel. `place`: menu, footer, page |
 
 It never sends anything after `?` or `#` in an address, or the exact page that a visitor came from. Sites that aren't in the list in `src/analytics/events.ts` show as "Direct". That list is also in moriel.tech's `analytics/events.ts`. Keep them the same.
 
@@ -34,7 +36,7 @@ Opening a post is a goal for `/posts/*/` in Plausible, and not an event, because
 
 ## What changes when switching to `shared`
 
-- Clicks on links to other sites, like YouTube or LinkedIn, aren't counted any more. The old script did that by itself, and sent the full address.
+- Clicks on links to other sites, like GitHub or LinkedIn, aren't counted any more, except YouTube. The old script did that by itself, and sent the full address.
 - Full addresses with everything after `?`, campaign tags and exact referrers aren't sent any more.
 
 ## To add an event
