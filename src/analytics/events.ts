@@ -10,7 +10,7 @@ export const EVENTS = {
   'Article Engaged': {},
   'Related Article Clicked': { place: ['series', 'text'] },
   'Portfolio Link Clicked': { to: ['home', 'contact', 'speaking', 'talks', 'projects', 'other'], place: ['menu', 'footer', 'page'] },
-  'Recording Started': {},
+  'Listen Started': {},
   'Video Started': { place: ['post'] },
   'YouTube Link Clicked': { kind: ['video', 'channel'], place: ['menu', 'footer', 'page'] },
 } as const satisfies Record<string, Record<string, readonly string[]>>
