@@ -108,6 +108,19 @@ test('YouTube loads only after pressing play, and leaving for YouTube is counted
   expect(of('Video Started')).toHaveLength(1)
 })
 
+test('pressing Listen is counted once', async ({ page }) => {
+  const { of, open } = await visit(page, 'shared')
+  await open(POST)
+  const listen = page.locator('[data-listen-button]')
+  // Without the internet there's no audio, so the page hides the button.
+  await listen.evaluate((button) => { button.hidden = false })
+  await listen.click()
+  await listen.click()
+  await expect.poll(() => of('Listen Started').length).toBe(1)
+  await page.waitForTimeout(300)
+  expect(of('Listen Started')).toHaveLength(1)
+})
+
 test('the blog works the same when Plausible is blocked', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', ({ message }) => errors.push(message))

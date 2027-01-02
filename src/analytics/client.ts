@@ -36,8 +36,8 @@ export function startCounting(path: string, kind: PageKind) {
   function onClick(event: MouseEvent) {
     if (event.button > 1 || !(event.target instanceof Element)) return
     if (event.target.closest('[data-listen-button]')) {
-      if (!done.has('Recording Started')) count('Recording Started')
-      done.add('Recording Started')
+      if (!done.has('Listen Started')) count('Listen Started')
+      done.add('Listen Started')
       return
     }
     const link = event.target.closest('a')

@@ -26,7 +26,7 @@ One message for each page that opens, messages about how long it stayed open and
 | `Article Engaged` | Had a post on screen for 30 seconds, and got to its middle. Once per visit to a post | |
 | `Related Article Clicked` | Went from a post to another one | `place`: series (previous and next), text |
 | `Portfolio Link Clicked` | Followed a link to moriel.tech | `to`: home, contact, speaking, talks, projects, other. `place`: menu, footer, page |
-| `Recording Started` | Pressed Listen. Once per post | |
+| `Listen Started` | Pressed Listen. Once per post | |
 | `Video Started` | Pressed play on a video, and it opened in the post | `place`: post |
 | `YouTube Link Clicked` | Followed a link to YouTube | `kind`: video, channel. `place`: menu, footer, page |
 
