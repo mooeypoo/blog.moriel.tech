@@ -1,3 +1,5 @@
+import { YOUTUBE_CHANNEL_URL } from './youtube.mjs'
+
 export const SITE_URL = 'https://blog.moriel.tech'
 export const AUTHOR = 'Moriel Schottlender'
 export const SITE_TITLE = 'Moriel Writes Tech'
@@ -33,6 +35,17 @@ export function generateSEOMeta(meta: SEOMeta): SEOMeta & { titleTemplate: strin
   }
 }
 
+/** The same person, with the same @id, as in moriel.tech's structured data (composables/useWork.ts there). */
+const PERSON = {
+  '@type': 'Person',
+  '@id': 'https://moriel.tech/#moriel',
+  name: AUTHOR,
+  url: 'https://moriel.tech/',
+  jobTitle: 'Principal Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'Wikimedia Foundation' },
+  sameAs: [YOUTUBE_CHANNEL_URL],
+}
+
 export interface BlogPostingSchema {
   '@context': string
   '@type': string
@@ -41,19 +54,8 @@ export interface BlogPostingSchema {
   image?: string
   datePublished: string
   dateModified: string
-  author: {
-    '@type': string
-    name: string
-    url: string
-  }
-  publisher: {
-    '@type': string
-    name: string
-    logo: {
-      '@type': string
-      url: string
-    }
-  }
+  author: typeof PERSON
+  publisher: { '@id': string }
   mainEntityOfPage: {
     '@type': string
     '@id': string
@@ -87,19 +89,8 @@ export function generateBlogPostingSchema(params: {
     image: resolveSocialImage(params.image),
     datePublished: params.datePublished.toISOString(),
     dateModified: (params.dateModified || params.datePublished).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: AUTHOR,
-      url: SITE_URL,
-    },
-    publisher: {
-      '@type': 'Person',
-      name: AUTHOR,
-      logo: {
-        '@type': 'ImageObject',
-        url: DEFAULT_SOCIAL_IMAGE,
-      },
-    },
+    author: PERSON,
+    publisher: { '@id': PERSON['@id'] },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': params.url,

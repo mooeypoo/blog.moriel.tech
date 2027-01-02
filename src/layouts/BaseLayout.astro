@@ -14,7 +14,10 @@ interface Props {
   /** Colors the cover and the site header; without it the header keeps the page's own color. */
   cover?: 'lilac' | 'pink' | 'blue'
   title?: string
+  /** The title already names the site, so nothing is added to it. */
+  fullTitle?: boolean
   description?: string
+  /** With or without a slash at the end: the page is served with one, so it's added here. */
   canonical?: string
   /** A social card path (see lib/social-cards); defaults to the home card. */
   ogImage?: string
@@ -26,13 +29,16 @@ interface Props {
 const {
   cover,
   title = 'Moriel Writes Tech',
+  fullTitle = false,
   description = 'A blog about human-centered software development, experiences, thoughts, and learnings.',
-  canonical = 'https://blog.moriel.tech',
+  canonical: address = 'https://blog.moriel.tech',
   ogImage = getCardUrl('home'),
   ogType = 'website',
   uncounted = false,
 } = Astro.props
 
+// Without the slash, Netlify redirects. Search engines should get the final address, as in the sitemap.
+const canonical = address.replace(/\/?$/, '/')
 const resolvedOgImage = resolveSocialImage(ogImage)
 const navSections = (await getNavSections()).map((section) => ({ title: section.data.title, href: getSectionPath(section) }))
 ---
@@ -79,7 +85,7 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     {!uncounted && countingMode === 'own' && <script defer data-domain="blog.moriel.tech" src="https://plausible.io/js/script.outbound-links.js"></script>}
     {!uncounted && countingMode === 'shared' && <meta name="count-visits" content={Astro.url.pathname} data-kind={pageKind(Astro.url.pathname)} />}
 
-    <title>{title} - blog.moriel.tech</title>
+    <title>{fullTitle ? title : `${title} - blog.moriel.tech`}</title>
     <slot name="head" />
   </head>
   <body data-cover={cover}>

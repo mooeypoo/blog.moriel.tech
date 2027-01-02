@@ -44,7 +44,7 @@ const { Content, headings } = await render(post)
 const mainHeadings = headings.filter(({ depth }) => depth === 2)
 const showHeadings = mainHeadings.length > 1
 
-const canonical = `${SITE_URL}/posts/${getPostSlug(post)}`
+const canonical = `${SITE_URL}/posts/${getPostSlug(post)}/`
 const title = post.data.title
 const description = post.data.description
 const author = 'Moriel Schottlender'
