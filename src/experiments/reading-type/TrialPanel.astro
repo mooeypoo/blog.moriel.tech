@@ -270,8 +270,9 @@ const headings = [
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
+  /* Netlify's toolbar covers the bottom 48px of a preview. */
   .trial-open {
-    bottom: 1rem;
+    bottom: 60px;
     left: 1rem;
     width: 44px;
     height: 44px;
@@ -294,19 +295,19 @@ const headings = [
   }
 
   .trial-panel {
-    bottom: 1rem;
+    bottom: 60px;
     left: 1rem;
     display: flex;
     flex-direction: column;
     width: 20rem;
     max-width: calc(100vw - 2rem);
-    max-height: calc(100dvh - 7rem);
+    max-height: calc(100dvh - 9.5rem);
     border-radius: 16px;
   }
 
   /* The Listen player is at the bottom too. */
   :global(body.is-listening) :is(.trial:not(.is-parked) .trial-open, .trial-panel) {
-    bottom: 6.5rem;
+    bottom: 8.5rem;
   }
 
   .trial-bar {
@@ -455,11 +456,10 @@ const headings = [
 
     .trial-panel {
       left: 0;
-      bottom: 0;
+      bottom: 48px;
       width: 100%;
       max-width: none;
-      max-height: min(24rem, 55dvh);
-      padding-bottom: env(safe-area-inset-bottom);
+      max-height: min(24rem, 50dvh);
       border-width: 1px 0 0;
       border-radius: 16px 16px 0 0;
     }

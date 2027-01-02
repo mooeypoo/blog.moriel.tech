@@ -194,8 +194,12 @@ test('the panel works with the keyboard, fits a small phone, and gets out of the
   const { open } = await visit(page, 'trial')
   await open(POST)
   const button = page.getByRole('button', { name: 'Compare reading type' })
+  // Netlify's toolbar covers the bottom 48px of a preview.
+  const bottomOf = async (locator: typeof button) => locator.evaluate((element) => innerHeight - element.getBoundingClientRect().bottom)
+  expect(await bottomOf(button)).toBeGreaterThanOrEqual(48)
   await button.focus()
   await page.keyboard.press('Enter')
+  expect(await bottomOf(panel(page))).toBeGreaterThanOrEqual(48)
   await expect(panel(page).getByRole('button', { name: 'Close' })).toBeFocused()
   await page.keyboard.press('Tab')
   await page.keyboard.press('ArrowDown')
