@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import AuthorNote from '../../components/AuthorNote.astro'
 import Comments from '../../components/Comments.vue'
 import Cover from '../../components/Cover.astro'
 import PostHeadings from '../../components/PostHeadings.astro'
@@ -44,7 +45,7 @@ const { Content, headings } = await render(post)
 const mainHeadings = headings.filter(({ depth }) => depth === 2)
 const showHeadings = mainHeadings.length > 1
 
-const canonical = `${SITE_URL}/posts/${getPostSlug(post)}`
+const canonical = `${SITE_URL}/posts/${getPostSlug(post)}/`
 const title = post.data.title
 const description = post.data.description
 const author = 'Moriel Schottlender'
@@ -156,6 +157,8 @@ const jsonLd = generateBlogPostingSchema({
               )}
             </nav>
           )}
+
+          <AuthorNote youtube={!video} />
 
           <footer class="post-footer">
             <a href="/posts">← Back to all posts</a>

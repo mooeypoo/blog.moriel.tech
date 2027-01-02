@@ -35,6 +35,7 @@ The living plan for blog.moriel.tech. Update the checkboxes as work merges, and 
 | D23 | Redesign direction, the **soft cover**: posts and section pages open on a soft color (pink for Engineering at Speed, blue for The Physics of Software, lilac for everything else), with the article on a quiet page and a list of its headings beside it. Type is Anybody and Familjen Grotesk, as on moriel.tech. | Recognizable as Moriel's, but easy on the eyes: the reading comes first. moriel.tech stays louder and doesn't change. |
 | D24 | On a post's cover, buttons look like what they do. What acts on the page (Listen, In this post) is plain text with an icon, by the date. The links to YouTube (Watch on YouTube, Subscribe) are a pair in a strip under the picture. | As four matching pills they were hard to tell apart, most of all on phones. |
 | D25 | Visits are counted without cookies, in one of three modes set in Netlify: today's script, one property shared with moriel.tech, or off. Today's script stays until Moriel switches. | moriel.tech and the blog are one presence: the question is whether readers find the talks and the invitation to speak. See [analytics.md](analytics.md). |
+| D26 | Every post ends with a small note about Moriel, after previous and next: who wrote it, the YouTube channel, the invitation to speak, and About. Posts with a video leave out its YouTube link, because their cover has two. | Many readers land on a post from search and never see the home page. It stays quieter than the article and the series links. |
 
 ## Open questions
 

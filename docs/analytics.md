@@ -25,10 +25,10 @@ One message for each page that opens, messages about how long it stayed open and
 | `Blog Index Viewed` | Opened a page that lists posts | `page`: home, posts, section, tag |
 | `Article Engaged` | Had a post on screen for 30 seconds, and got to its middle. Once per visit to a post | |
 | `Related Article Clicked` | Went from a post to another one | `place`: series (previous and next), text |
-| `Portfolio Link Clicked` | Followed a link to moriel.tech | `to`: home, contact, speaking, talks, projects, other. `place`: menu, footer, page |
+| `Portfolio Link Clicked` | Followed a link to moriel.tech | `to`: home, about, contact, speaking, talks, projects, other. `place`: menu, footer, author (the note at the end of a post), page |
 | `Listen Started` | Pressed Listen. Once per post | |
 | `Video Started` | Pressed play on a video, and it opened in the post | `place`: post |
-| `YouTube Link Clicked` | Followed a link to YouTube | `kind`: video, channel. `place`: menu, footer, page |
+| `YouTube Link Clicked` | Followed a link to YouTube | `kind`: video, channel. `place`: menu, footer, author, page |
 
 It never sends anything after `?` or `#` in an address, or the exact page that a visitor came from. Sites that aren't in the list in `src/analytics/events.ts` show as "Direct". That list is also in moriel.tech's `analytics/events.ts`. Keep them the same.
 

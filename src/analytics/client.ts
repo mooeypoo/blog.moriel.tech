@@ -44,7 +44,7 @@ export function startCounting(path: string, kind: PageKind) {
     if (!link) return
     // The same rule as the post page: a plain click plays the video here, and any other click opens YouTube.
     if (link.matches('.video-facade') && event.type === 'click' && !event.metaKey && !event.ctrlKey && !event.shiftKey) return count('Video Started', { place: 'post' })
-    const place = link.closest('.site-footer') ? 'footer' : link.closest('.site-header') ? 'menu' : link.closest('.section-nav') ? 'series' : 'text'
+    const place = link.closest('.site-footer') ? 'footer' : link.closest('.site-header') ? 'menu' : link.closest('.section-nav') ? 'series' : link.closest('.author-note') ? 'author' : 'text'
     const meaning = meaningOf(new URL(link.href), { path, kind }, place)
     if (meaning) count(...meaning)
   }
