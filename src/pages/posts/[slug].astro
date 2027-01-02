@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import AuthorNote from '../../components/AuthorNote.astro'
@@ -95,6 +96,7 @@ const jsonLd = generateBlogPostingSchema({
   cover={sectionContext?.section.data.color ?? 'lilac'}
 >
   <Fragment slot="head">
+    <Font cssVariable="--font-reading" />
     <meta property="article:published_time" content={publishedTime} />
     {post.data.tags.map((tag: string) => <meta property="article:tag" content={tag} />)}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -402,10 +404,11 @@ const jsonLd = generateBlogPostingSchema({
 
 
   .blog-prose {
-    /* About 65 characters a line on desktop (ROADMAP D22). In em, so it follows the text size. */
-    max-width: 29.5em;
+    /* 590px, about 65 characters a line on desktop (ROADMAP D22). In em, so it follows the text size. */
+    max-width: 28.1em;
     color: var(--text-soft);
-    font-size: 1.25rem;
+    font-family: var(--font-reading);
+    font-size: 1.3125rem;
     line-height: 1.6;
     overflow-wrap: break-word;
   }
@@ -419,6 +422,15 @@ const jsonLd = generateBlogPostingSchema({
     color: var(--text);
     line-height: 1.25;
     text-wrap: balance;
+  }
+
+  /* Only the running text is in the reading font. h1 and h2 have the display font already. */
+  .blog-prose h3,
+  .blog-prose h4,
+  .blog-prose h5,
+  .blog-prose h6,
+  .blog-prose .video-embed {
+    font-family: var(--font-text);
   }
 
   .blog-prose h1 {
@@ -441,7 +453,7 @@ const jsonLd = generateBlogPostingSchema({
   /* As large as the text, so a softer color sets it apart from an h3. */
   .blog-prose h4 {
     margin: 1.7em 0 0.4em;
-    font-size: 1.25rem;
+    font-size: 1.3125rem;
     font-weight: 700;
     color: var(--text-muted);
   }
@@ -496,6 +508,7 @@ const jsonLd = generateBlogPostingSchema({
     border-radius: 6px;
     overflow-x: auto;
     margin-bottom: 0.75em;
+    font-size: 1.25rem;
     background: rgba(0, 0, 0, 0.3);
   }
 
@@ -621,8 +634,12 @@ const jsonLd = generateBlogPostingSchema({
 
   @media (max-width: 640px) {
     .blog-prose {
-      font-size: 1.15rem;
+      font-size: 1.1875rem;
       line-height: 1.55;
+    }
+
+    .blog-prose pre {
+      font-size: 1.15rem;
     }
 
     .blog-prose h2 {
@@ -634,7 +651,7 @@ const jsonLd = generateBlogPostingSchema({
     }
 
     .blog-prose h4 {
-      font-size: 1.15rem;
+      font-size: 1.1875rem;
     }
   }
 </style>
