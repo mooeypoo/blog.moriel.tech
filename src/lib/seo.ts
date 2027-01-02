@@ -4,6 +4,8 @@ export const SITE_URL = 'https://blog.moriel.tech'
 export const AUTHOR = 'Moriel Schottlender'
 export const SITE_TITLE = 'Moriel Writes Tech'
 export const SITE_DESCRIPTION = 'A blog about human-centered software development, experiences, thoughts, and learnings.'
+export const SPEAKING_URL = 'https://moriel.tech/speaking'
+export const ABOUT_URL = 'https://moriel.tech/about'
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/moriel-320px.jpg`
 
 export function toAbsoluteUrl(pathOrUrl?: string) {

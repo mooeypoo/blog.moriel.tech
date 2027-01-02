@@ -108,6 +108,22 @@ test('YouTube loads only after pressing play, and leaving for YouTube is counted
   expect(of('Video Started')).toHaveLength(1)
 })
 
+test('the note about the author is at the end of every post, and only there, and its links are counted apart', async ({ page, context }) => {
+  const { of, open } = await visit(page, 'shared')
+  for (const path of pagesOf('shared')) expect(read('shared', path).includes('class="author-note"'), path).toBe(/^\/posts\/./.test(path))
+  await open('/posts/junior-dev-collapse/')
+  const note = page.getByRole('complementary', { name: 'Hi, I\'m Moriel.' })
+  for (const name of ['Watch on YouTube', 'Invite me to speak', 'More about me']) {
+    const [tab] = await Promise.all([context.waitForEvent('page'), note.getByRole('link', { name }).click()])
+    await tab.close()
+  }
+  await expect.poll(() => of('YouTube Link Clicked').map(({ p }) => p)).toEqual([{ kind: 'channel', place: 'author' }])
+  await expect.poll(() => of('Portfolio Link Clicked').map(({ p }) => p)).toEqual([{ to: 'speaking', place: 'author' }, { to: 'about', place: 'author' }])
+  // A post with a video has these links on its cover already.
+  await open(POST)
+  await expect(note.getByRole('link')).toHaveText([/^Invite me to speak/, /^More about me/])
+})
+
 test('pressing Listen is counted once', async ({ page }) => {
   const { of, open } = await visit(page, 'shared')
   await open(POST)

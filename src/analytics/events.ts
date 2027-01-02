@@ -9,10 +9,10 @@ export const EVENTS = {
   'Blog Index Viewed': { page: ['home', 'posts', 'section', 'tag'] },
   'Article Engaged': {},
   'Related Article Clicked': { place: ['series', 'text'] },
-  'Portfolio Link Clicked': { to: ['home', 'contact', 'speaking', 'talks', 'projects', 'other'], place: ['menu', 'footer', 'page'] },
+  'Portfolio Link Clicked': { to: ['home', 'about', 'contact', 'speaking', 'talks', 'projects', 'other'], place: ['menu', 'footer', 'author', 'page'] },
   'Listen Started': {},
   'Video Started': { place: ['post'] },
-  'YouTube Link Clicked': { kind: ['video', 'channel'], place: ['menu', 'footer', 'page'] },
+  'YouTube Link Clicked': { kind: ['video', 'channel'], place: ['menu', 'footer', 'author', 'page'] },
 } as const satisfies Record<string, Record<string, readonly string[]>>
 
 export type EventName = keyof typeof EVENTS
@@ -60,13 +60,14 @@ export function youtubeKind(link: URL) {
 }
 
 /** What a click on a link means, or nothing. */
-export function meaningOf(link: URL, from: { path: string; kind: PageKind }, place: 'menu' | 'footer' | 'series' | 'text'): [EventName, Details] | undefined {
+export function meaningOf(link: URL, from: { path: string; kind: PageKind }, place: 'menu' | 'footer' | 'author' | 'series' | 'text'): [EventName, Details] | undefined {
+  const part = place === 'menu' || place === 'footer' || place === 'author' ? place : 'page'
   const youtube = youtubeKind(link)
-  if (youtube) return ['YouTube Link Clicked', { kind: youtube, place: place === 'menu' || place === 'footer' ? place : 'page' }]
+  if (youtube) return ['YouTube Link Clicked', { kind: youtube, place: part }]
   if (link.hostname === 'moriel.tech') {
     const top = link.pathname.split('/')[1]
-    const to = top === '' ? 'home' : ['contact', 'speaking', 'talks', 'projects'].includes(top) ? top : 'other'
-    return ['Portfolio Link Clicked', { to, place: place === 'menu' || place === 'footer' ? place : 'page' }]
+    const to = top === '' ? 'home' : ['about', 'contact', 'speaking', 'talks', 'projects'].includes(top) ? top : 'other'
+    return ['Portfolio Link Clicked', { to, place: part }]
   }
   if (link.hostname !== HOST || from.kind !== 'article' || place === 'menu' || place === 'footer') return
   const path = link.pathname.replace(/\/?$/, '/')

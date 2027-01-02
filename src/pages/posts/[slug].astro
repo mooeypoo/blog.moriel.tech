@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import AuthorNote from '../../components/AuthorNote.astro'
 import Comments from '../../components/Comments.vue'
 import Cover from '../../components/Cover.astro'
 import PostHeadings from '../../components/PostHeadings.astro'
@@ -156,6 +157,8 @@ const jsonLd = generateBlogPostingSchema({
               )}
             </nav>
           )}
+
+          <AuthorNote youtube={!video} />
 
           <footer class="post-footer">
             <a href="/posts">← Back to all posts</a>
