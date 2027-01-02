@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Cover from '../components/Cover.astro'
+import { countingMode } from '../analytics/mode'
+import { SITE_URL } from '../lib/seo'
+
+// What this page says about statistics has to match what the build really does, so it follows countingMode.
+const title = 'Privacy'
+const description = 'What blog.moriel.tech and moriel.tech do with information about visitors.'
+---
+
+<BaseLayout title={title} description={description} canonical={`${SITE_URL}/privacy`} cover="lilac" uncounted>
+  <section>
+    <Cover>
+      <h1>What this blog knows about you</h1>
+      <p>Updated January 1, 2027</p>
+    </Cover>
+
+    <div class="privacy">
+      <p>Very little. There are no accounts and no ads, and I don't set any cookies.</p>
+      <p>
+        I'm Moriel Schottlender, and I run this blog and <a href="https://moriel.tech">moriel.tech</a>. This page is about
+        both. If you have a question, <a href="https://moriel.tech/contact">write to me</a>.
+      </p>
+
+      <h2 id="statistics">Visitor statistics</h2>
+      {countingMode === 'off' && <p>I don't count visits right now.</p>}
+      {countingMode === 'own' && (
+        <p>
+          I use <a href="https://plausible.io">Plausible</a> to count visits to this blog. It works without cookies. It shows
+          me which addresses were opened and for how long, which page a visit came from, which links to other sites were
+          followed, and the approximate location, browser and type of device.
+        </p>
+      )}
+      {countingMode === 'shared' && (
+        <>
+          <p>
+            I use <a href="https://plausible.io">Plausible</a> to count visits to this blog and moriel.tech together. It works
+            without cookies. It shows me which public pages were opened and for how long, how far down people scrolled,
+            whether they came from a well-known site like a search engine, and the approximate location, browser and type
+            of device.
+          </p>
+          <p>I also count a few things that people do, so I can tell if the sites work:</p>
+          <ul>
+            <li>
+              <strong>Here:</strong> opening a list of posts, reading at least half of a post, going on to another post or to
+              moriel.tech, and playing a video or a recording.
+            </li>
+            <li>
+              <strong>On moriel.tech:</strong> seeing or opening a talk, seeing or pressing the invitation to speak, choosing
+              something in the menu, following a link to this blog, using the time slider, and starting the contact form.
+              That means only that somebody started, and which kind of event they chose.
+            </li>
+          </ul>
+          <p>I don't send what you type, or anything after the "?" in an address. This page isn't counted.</p>
+        </>
+      )}
+      {countingMode !== 'off' && (
+        <p>
+          The statistics are totals. I can't find one person's visits in them. To tell visitors apart within one day,
+          Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See
+          <a href="https://plausible.io/data-policy">Plausible's data policy</a>.
+        </p>
+      )}
+
+      <h2 id="videos">When you play a video</h2>
+      <p>
+        Videos here use YouTube's privacy-enhanced player. It loads only after you press play. Then your browser connects to
+        YouTube. Google may receive your IP address, browser information and the name of this site, and may use cookies or
+        browser storage. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.
+      </p>
+
+      <h2 id="comments">Comments and recordings</h2>
+      <p>
+        Comments run on <a href="https://giscus.app">Giscus</a> and GitHub. Every post connects to giscus.app to show them,
+        even if you don't write one. Writing one takes a GitHub account, and your comment is public on GitHub. See
+        <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md">Giscus's privacy policy</a> and
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's</a>.
+      </p>
+      <p>Recordings of posts are stored on GitHub, so your browser connects to it on a post that you can listen to.</p>
+
+      <h2 id="browser">What stays in your browser</h2>
+      <p>
+        Your browser remembers light or dark colors, and the voice and speed you listen with. They don't say who you are, and
+        they aren't sent to me. If you sign in to comment, Giscus keeps your sign-in there too. You can remove all of it by
+        clearing this site's data in your browser.
+      </p>
+
+      <h2 id="others">Who else is involved</h2>
+      <p>
+        Netlify hosts both sites. To send you a page, it handles your IP address and browser information, and it keeps logs.
+        If you write to me with the form on moriel.tech, Netlify also receives your message and stores it for me. I use it to
+        answer you. See <a href="https://www.netlify.com/privacy/">Netlify's privacy policy</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy {
+    max-width: 38em;
+    margin: 2.25rem 0;
+    font-size: 1.15rem;
+  }
+
+  .privacy h2 {
+    margin: 2.25rem 0 0.75rem;
+  }
+</style>

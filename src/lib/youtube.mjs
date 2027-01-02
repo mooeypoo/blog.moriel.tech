@@ -65,5 +65,5 @@ const escapeHtml = (value) =>
  */
 export function renderVideoEmbed(id, { title } = {}) {
   const label = escapeHtml(title ? `Play video: ${title}` : 'Play video')
-  return `<div class="video-embed"><a class="video-facade" href="${getVideoWatchUrl(id)}" target="_blank" rel="noopener noreferrer" data-video-id="${id}" data-video-title="${escapeHtml(title ?? 'YouTube video')}"><img src="${getVideoThumbnailPath(id)}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="sr-only">${label}</span></a></div>`
+  return `<div class="video-embed"><a class="video-facade" href="${getVideoWatchUrl(id)}" target="_blank" rel="noopener noreferrer" data-video-id="${id}" data-video-title="${escapeHtml(title ?? 'YouTube video')}"><img src="${getVideoThumbnailPath(id)}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="sr-only">${label}</span></a><small class="video-notice">Pressing play connects your browser to YouTube. <a href="/privacy/#videos">What that means</a></small></div>`
 }

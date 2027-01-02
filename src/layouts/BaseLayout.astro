@@ -7,6 +7,8 @@ import { CARD_HEIGHT, CARD_WIDTH, getCardUrl } from '../lib/social-cards'
 import { getNavSections, getSectionPath } from '../lib/sections'
 import '../styles/cover.css'
 import { themeInitScript } from '../lib/theme-init.mjs'
+import { pageKind } from '../analytics/events'
+import { countingMode } from '../analytics/mode'
 
 interface Props {
   /** Colors the cover and the site header; without it the header keeps the page's own color. */
@@ -17,6 +19,8 @@ interface Props {
   /** A social card path (see lib/social-cards); defaults to the home card. */
   ogImage?: string
   ogType?: string
+  /** Visits to this page are never counted. */
+  uncounted?: boolean
 }
 
 const {
@@ -26,6 +30,7 @@ const {
   canonical = 'https://blog.moriel.tech',
   ogImage = getCardUrl('home'),
   ogType = 'website',
+  uncounted = false,
 } = Astro.props
 
 const resolvedOgImage = resolveSocialImage(ogImage)
@@ -70,7 +75,9 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     <Font cssVariable="--font-text" />
     <Font cssVariable="--font-code" />
 
-    <script defer data-domain="blog.moriel.tech" src="https://plausible.io/js/script.outbound-links.js"></script>
+    {/* One way to count visits or the other, never both (docs/analytics.md). */}
+    {!uncounted && countingMode === 'own' && <script defer data-domain="blog.moriel.tech" src="https://plausible.io/js/script.outbound-links.js"></script>}
+    {!uncounted && countingMode === 'shared' && <meta name="count-visits" content={Astro.url.pathname} data-kind={pageKind(Astro.url.pathname)} />}
 
     <title>{title} - blog.moriel.tech</title>
     <slot name="head" />
@@ -83,6 +90,9 @@ const navSections = (await getNavSections()).map((section) => ({ title: section.
     </main>
 
     <Footer />
+    <script>
+      import '../analytics/start'
+    </script>
   </body>
 </html>
 
