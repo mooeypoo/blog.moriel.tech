@@ -3,7 +3,8 @@ import { extname, join } from 'node:path'
 import type { BrowserContext, Page } from '@playwright/test'
 
 export const MODES = ['own', 'shared', 'off'] as const
-export type Mode = (typeof MODES)[number]
+/** `trial` is the temporary reading type experiment: src/experiments/reading-type. */
+export type Mode = (typeof MODES)[number] | 'trial'
 export const folderOf = (mode: Mode) => `node_modules/.cache/blog-tests/${mode}`
 export const LIVE = 'blog.moriel.tech'
 

@@ -21,6 +21,9 @@ import {
   renderVideoEmbed,
   YOUTUBE_CHANNEL_URL,
 } from '../../lib/youtube.mjs'
+// Temporary, and empty on the live site: src/experiments/reading-type/README.md
+import TrialHead from 'reading-type/TrialHead.astro'
+import TrialPanel from 'reading-type/TrialPanel.astro'
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => data.draft !== true)
@@ -98,6 +101,7 @@ const jsonLd = generateBlogPostingSchema({
     <meta property="article:published_time" content={publishedTime} />
     {post.data.tags.map((tag: string) => <meta property="article:tag" content={tag} />)}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <TrialHead />
   </Fragment>
   <article>
     <Cover image={post.data.image} class="post-header">
@@ -172,6 +176,7 @@ const jsonLd = generateBlogPostingSchema({
       </div>
     </div>
   </article>
+  <TrialPanel />
 </BaseLayout>
 
 <script>

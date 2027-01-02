@@ -6,4 +6,6 @@ export default function build() {
   for (const mode of MODES) {
     execFileSync('npx', ['astro', 'build', '--force', '--outDir', folderOf(mode)], { env: { ...process.env, COUNT_VISITS: mode }, stdio: 'pipe' })
   }
+  // Temporary: src/experiments/reading-type.
+  execFileSync('npx', ['astro', 'build', '--force', '--outDir', folderOf('trial')], { env: { ...process.env, COUNT_VISITS: 'off', READING_TYPE: 'on' }, stdio: 'pipe' })
 }

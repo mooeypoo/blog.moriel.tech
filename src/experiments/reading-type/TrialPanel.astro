@@ -1,0 +1,531 @@
+---
+// A temporary panel for comparing reading type on real posts. See README.md in this folder.
+import { FONTS } from './trial.mjs'
+
+const px = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+const live = 'As on the live blog'
+const selects = [
+  { name: 'desktop', label: 'Size on desktop and tablet', live: `${live} (20px)`, options: px(18, 22).map((size) => ({ value: `${size / 16}rem`, text: `${size}px` })) },
+  { name: 'mobile', label: 'Size on phones', live: `${live} (18.4px)`, options: px(16, 20).map((size) => ({ value: `${size / 16}rem`, text: `${size}px` })) },
+  { name: 'line', label: 'Line height', live: `${live} (1.6, phones 1.55)`, options: ['1.5', '1.6', '1.7', '1.8'].map((value) => ({ value, text: value })) },
+]
+const headings = [
+  { value: '', text: 'Existing' },
+  { value: 'hybrid', text: 'Hybrid', note: 'H2 as it is, the rest in the reading font' },
+  { value: 'reading', text: 'Reading font' },
+]
+---
+
+<aside class="trial" aria-label="Reading type experiment" data-trial data-fonts={JSON.stringify(FONTS)}>
+  <button type="button" class="trial-open" aria-expanded="false" aria-controls="trial-panel" data-open>
+    <span aria-hidden="true">Aa</span><span class="sr-only">Compare reading type</span>
+  </button>
+
+  <div id="trial-panel" class="trial-panel" data-panel hidden>
+    <div class="trial-bar">
+      <p>Reading type</p>
+      <button type="button" data-close>Close</button>
+    </div>
+
+    <div class="trial-body">
+      <fieldset>
+        <legend>Reading font</legend>
+        <div class="trial-choices">
+          {FONTS.map(({ id, name }) => (
+            <label><input type="radio" name="trial-font" value={id} /><span data-font-label>{name}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Headings inside the article</legend>
+        <div class="trial-choices trial-three">
+          {headings.map(({ value, text, note }) => (
+            <label title={note}><input type="radio" name="trial-headings" value={value} /><span>{text}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      {selects.map(({ name, label, live, options }) => (
+        <label class="trial-select">
+          <span>{label}</span>
+          <select name={`trial-${name}`}>
+            <option value="">{live}</option>
+            {options.map(({ value, text }) => <option value={value}>{text}</option>)}
+          </select>
+        </label>
+      ))}
+
+      <div class="trial-actions">
+        <button type="button" data-reset>Reset to the live blog</button>
+        <button type="button" data-blind>Hide the font names</button>
+        <button type="button" data-copy>Copy settings</button>
+        <button type="button" data-park>Hide until I'm back at the top</button>
+      </div>
+
+      <pre class="trial-summary" data-summary></pre>
+    </div>
+    <p class="trial-status" role="status" data-status></p>
+  </div>
+</aside>
+
+<script>
+  type Setting = 'font' | 'headings' | 'desktop' | 'mobile' | 'line'
+  interface State extends Partial<Record<Setting, string>> {
+    panel?: 'open' | 'parked'
+    /** `order[0]` is Option A. It stays the same until the names were revealed. */
+    blind?: { order: string[]; phase: 'hidden' | 'revealed' | 'off' }
+  }
+
+  const KEY = 'reading-trial'
+  const LIVE_FONT = 'familjen'
+  const root = document.querySelector<HTMLElement>('[data-trial]')!
+  const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
+  const fonts: { id: string; name: string }[] = JSON.parse(root.dataset.fonts!)
+  const ids = fonts.map(({ id }) => id)
+  const fontInputs = [...root.querySelectorAll<HTMLInputElement>('[name=trial-font]')]
+  const headingInputs = [...root.querySelectorAll<HTMLInputElement>('[name=trial-headings]')]
+  const selects = (['desktop', 'mobile', 'line'] as const).map((name) => ({ name, select: find<HTMLSelectElement>(`[name=trial-${name}]`) }))
+  const panel = find('[data-panel]')
+  const open = find('[data-open]')
+  const status = find('[data-status]')
+  const phone = matchMedia('(max-width: 640px)')
+
+  let state: State = {}
+  try {
+    state = JSON.parse(sessionStorage.getItem(KEY) ?? '{}') ?? {}
+  } catch {}
+
+  const nameOf = (id: string) => fonts.find((font) => font.id === id)!.name
+  const order = () => (state.blind && state.blind.phase !== 'off' ? state.blind.order : ids)
+  function labelOf(id: string) {
+    if (!state.blind || state.blind.phase === 'off') return nameOf(id)
+    const option = `Option ${'ABCDEF'[state.blind.order.indexOf(id)]}`
+    return state.blind.phase === 'hidden' ? option : `${option}: ${nameOf(id)}`
+  }
+
+  function summary() {
+    const sizes = Object.fromEntries(selects.map(({ name, select }) => [name, select.selectedOptions[0].text]))
+    return [
+      `Reading font: ${labelOf(state.font ?? LIVE_FONT)}`,
+      `Desktop size: ${sizes.desktop}`,
+      `Mobile size: ${sizes.mobile}`,
+      `Line height: ${sizes.line}`,
+      `Heading treatment: ${headingInputs.find(({ checked }) => checked)?.nextElementSibling?.textContent}`,
+      `This screen uses the ${phone.matches ? 'mobile' : 'desktop'} size (${innerWidth}px wide)`,
+    ].join('\n')
+  }
+
+  function show() {
+    fontInputs.forEach((input, i) => {
+      const id = order()[i]
+      input.value = id
+      input.checked = id === (state.font ?? LIVE_FONT)
+      input.nextElementSibling!.textContent = labelOf(id)
+    })
+    headingInputs.forEach((input) => { input.checked = input.value === (state.headings ?? '') })
+    selects.forEach(({ name, select }) => { select.value = state[name] ?? '' })
+    find('[data-blind]').textContent = state.blind?.phase === 'hidden' ? 'Show the font names' : 'Hide the font names'
+    find('[data-summary]').textContent = summary()
+    panel.hidden = state.panel !== 'open'
+    open.hidden = state.panel === 'open'
+    open.setAttribute('aria-expanded', String(state.panel === 'open'))
+    root.classList.toggle('is-parked', state.panel === 'parked')
+  }
+
+  function save() {
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(state))
+    } catch {}
+    show()
+  }
+
+  /** Changes the type and keeps the line at the top of the screen where it was. */
+  function change(settings: Partial<Record<Setting, string | undefined>>) {
+    const line = document.querySelector('.site-header')!.getBoundingClientRect().bottom + 8
+    const blocks = [...document.querySelectorAll('.post-content :is(p, li, h2, h3, h4, h5, h6, pre, img, .video-embed), .post-after')]
+    const anchor = blocks.find((block) => block.getBoundingClientRect().bottom > line)
+    const before = anchor?.getBoundingClientRect()
+    const read = before ? Math.max(0, (line - before.top) / before.height) : 0
+
+    // The browser also tries to keep the place, and the two would add up.
+    const page = document.documentElement
+    page.style.overflowAnchor = 'none'
+    Object.assign(state, settings)
+    ;(window as any).applyReadingTrial(state)
+    if (anchor && before) {
+      const after = anchor.getBoundingClientRect()
+      scrollBy({ top: after.top + read * after.height - (before.top + read * before.height), behavior: 'instant' })
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      page.style.removeProperty('overflow-anchor')
+      if (!page.getAttribute('style')) page.removeAttribute('style')
+    }))
+    save()
+  }
+
+  /** Regular, bold, and both italics. False if one of them isn't there, so a fallback can't pass for the font. */
+  async function load(id: string) {
+    const family = id === LIVE_FONT ? '--font-text' : `--font-trial-${id}`
+    const first = getComputedStyle(document.documentElement).getPropertyValue(family).split(',')[0]
+    try {
+      const faces = await Promise.all(['400', '700', 'italic 400', 'italic 700'].map((style) => document.fonts.load(`${style} 20px ${first}`)))
+      return faces.every((found) => found.length > 0)
+    } catch {
+      return false
+    }
+  }
+
+  let latest = 0
+  async function choose(id: string) {
+    const turn = ++latest
+    status.textContent = `Loading ${labelOf(id)}…`
+    const loaded = await load(id)
+    if (turn !== latest) return
+    if (!loaded) {
+      status.textContent = `${labelOf(id)} didn't load. The type hasn't changed.`
+      return show()
+    }
+    change({ font: id === LIVE_FONT ? undefined : id })
+    status.textContent = `Now reading in ${labelOf(id)}.`
+  }
+
+  function shuffled() {
+    const list = [...ids]
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[list[i], list[j]] = [list[j], list[i]]
+    }
+    return list
+  }
+
+  function toggleBlind() {
+    if (state.blind?.phase === 'hidden') {
+      state.blind.phase = 'revealed'
+      save()
+      status.textContent = `You're reading in ${labelOf(state.font ?? LIVE_FONT)}.`
+      return
+    }
+    state.blind = { order: state.blind?.phase === 'off' ? state.blind.order : shuffled(), phase: 'hidden' }
+    save()
+    // Starting from the font on screen would give its letter away. Loading them all now means that
+    // none of them takes noticeably longer later.
+    ids.forEach(load)
+    choose(state.blind.order[0])
+  }
+
+  /** Leaves blind mode without saying which letter was which. */
+  function reset() {
+    latest++
+    if (state.blind) state.blind.phase = state.blind.phase === 'hidden' ? 'off' : 'revealed'
+    if (state.blind?.phase === 'revealed') delete state.blind
+    change({ font: undefined, headings: undefined, desktop: undefined, mobile: undefined, line: undefined })
+    status.textContent = 'Everything is as on the live blog.'
+  }
+
+  function setPanel(next: State['panel']) {
+    state.panel = next
+    save()
+    status.textContent = ''
+    if (next === 'open') find('[data-close]').focus()
+    else open.focus({ preventScroll: true })
+  }
+
+  fontInputs.forEach((input) => input.addEventListener('change', () => choose(input.value)))
+  headingInputs.forEach((input) => input.addEventListener('change', () => change({ headings: input.value || undefined })))
+  selects.forEach(({ name, select }) => select.addEventListener('change', () => change({ [name]: select.value || undefined })))
+  phone.addEventListener('change', show)
+  open.addEventListener('click', () => setPanel('open'))
+  find('[data-close]').addEventListener('click', () => setPanel(undefined))
+  find('[data-park]').addEventListener('click', () => setPanel('parked'))
+  find('[data-reset]').addEventListener('click', reset)
+  find('[data-blind]').addEventListener('click', toggleBlind)
+  find('[data-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(summary())
+      status.textContent = 'Copied.'
+    } catch {
+      status.textContent = 'This browser didn\'t allow copying. Select the text above instead.'
+    }
+  })
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && state.panel === 'open') setPanel(undefined)
+  })
+  show()
+</script>
+
+<style>
+  .trial {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .trial-open,
+  .trial-panel {
+    position: fixed;
+    z-index: 60;
+    border: 1px solid var(--control);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .trial-open {
+    bottom: 1rem;
+    left: 1rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Out of the way while reading: it waits beside the cover and scrolls away with it. */
+  .is-parked .trial-open {
+    position: absolute;
+    inset: 80px 0.5rem auto auto;
+  }
+
+  .trial-open[hidden],
+  .trial-panel[hidden] {
+    display: none;
+  }
+
+  .trial-panel {
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    flex-direction: column;
+    width: 20rem;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 7rem);
+    border-radius: 16px;
+  }
+
+  /* The Listen player is at the bottom too. */
+  :global(body.is-listening) :is(.trial:not(.is-parked) .trial-open, .trial-panel) {
+    bottom: 6.5rem;
+  }
+
+  .trial-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem 0 1rem;
+  }
+
+  .trial p {
+    margin: 0;
+  }
+
+  .trial-bar p,
+  legend,
+  .trial-select span {
+    font-weight: 700;
+  }
+
+  .trial-body {
+    display: grid;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0 1rem 0.75rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0 0 0.3rem;
+  }
+
+  .trial-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+  }
+
+  .trial-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trial-choices label {
+    position: relative;
+    display: grid;
+  }
+
+  .trial-choices input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .trial-choices span,
+  .trial-panel button,
+  select {
+    min-height: 44px;
+    border: 1px solid var(--control);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .trial-choices span {
+    display: grid;
+    place-items: center;
+    padding: 0.2rem 0.4rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  .trial-choices input:checked + span {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 2px var(--primary);
+    font-weight: 700;
+  }
+
+  .trial-choices input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .trial-select {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  /* At least 16px, or iPhones zoom in when it's tapped. */
+  select {
+    width: 100%;
+    padding: 0 0.5rem;
+    font: inherit;
+  }
+
+  .trial-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+  }
+
+  .trial-panel button {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+
+  .trial-panel .trial-bar button {
+    border-color: transparent;
+    background: none;
+  }
+
+  .trial-summary {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .trial-status:not(:empty) {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--divider);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    /* Over the ends of lines, not their beginnings. */
+    .trial:not(.is-parked) .trial-open {
+      right: 0.5rem;
+      left: auto;
+    }
+
+    .trial-panel {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      max-height: min(24rem, 55dvh);
+      padding-bottom: env(safe-area-inset-bottom);
+      border-width: 1px 0 0;
+      border-radius: 16px 16px 0 0;
+    }
+  }
+
+  @media print {
+    .trial {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* What the panel changes in the article. Everything hangs on attributes of <html>, which aren't
+     there until something other than the live type is chosen. */
+  html[data-trial-font] .post-content {
+    font-family: var(--trial-font);
+  }
+
+  html[data-trial-font] .post-content :is(h3, h4, h5, h6) {
+    font-family: var(--font-text);
+  }
+
+  html[data-trial-font] .post-content .video-embed {
+    font-family: var(--font-text);
+  }
+
+  /* Only the post's own headings, never one inside something embedded. */
+  html[data-trial-headings] .post-content > :is(h3, h4, h5, h6),
+  html[data-trial-headings='reading'] .post-content > h2 {
+    font-family: var(--trial-font, var(--font-text));
+    font-weight: 700;
+  }
+
+  html[data-trial-line] .post-content {
+    line-height: var(--trial-line);
+  }
+
+  html[data-trial-line] .post-content :is(pre, .video-embed) {
+    line-height: 1.6;
+  }
+
+  /* The column is 29.5em wide, so it would grow with the text. This is the live width in rem. */
+  @media (width > 640px) {
+    html[data-trial-desktop] .post-content {
+      max-width: 36.875rem;
+      font-size: var(--trial-desktop);
+    }
+
+    html[data-trial-desktop] .post-content pre {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    html[data-trial-mobile] .post-content {
+      max-width: 33.925rem;
+      font-size: var(--trial-mobile);
+    }
+
+    html[data-trial-mobile] .post-content pre {
+      font-size: 1.15rem;
+    }
+
+    html[data-trial-line] .post-content :is(pre, .video-embed) {
+      line-height: 1.55;
+    }
+  }
+</style>

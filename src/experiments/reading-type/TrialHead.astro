@@ -1,0 +1,7 @@
+---
+import { Font } from 'astro:assets'
+import { TRIAL_FONTS, trialScript } from './trial.mjs'
+---
+
+{TRIAL_FONTS.map(({ id }) => <Font cssVariable={`--font-trial-${id}` as any} />)}
+<script is:inline set:html={trialScript} />
